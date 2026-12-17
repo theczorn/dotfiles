@@ -1,0 +1,22 @@
+# Makes git show diffs through delta (colors, line numbers, syntax highlighting).
+# This is the only git setting kept for now; Brian's other git settings are in
+# parked/git for later review.
+#
+# bootstrap.sh adds this file to your personal ~/.gitconfig with:
+#   git config --global include.path ~/.config/git/delta.gitconfig
+# so your name and email (set later with `git config --global user.name ...`)
+# stay in ~/.gitconfig on each machine and never end up in this repo.
+
+[core]
+	pager = delta
+
+[interactive]
+	diffFilter = delta --color-only
+
+[delta]
+	navigate = true
+	line-numbers = true
+	side-by-side = false
+	hyperlinks = true
+	dark = true
+	syntax-theme = gruvbox-dark

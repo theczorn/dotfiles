@@ -1,0 +1,12 @@
+[theme]
+name = "gruvbox-dark"
+
+[colors]
+AlertInfo = "#b8bb26"
+AlertWarn = "#fe8019"
+AlertError = "#fb4934"
+Annotation = "#fe8019"
+Base = "#ebdbb2"
+Guidance = "#a89984"
+Important = "#fb4934"
+Title = "#fe8019"

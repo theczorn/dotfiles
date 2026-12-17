@@ -1,0 +1,153 @@
+configuration {
+  display-drun: "Applications:";
+  display-window: "Windows:";
+  drun-display-format: "{icon} {name}";
+  font: "JetBrainsMono Nerd Font Bold 13";
+  modi: "window,drun";
+  
+  // enabling the icons
+  show-icons: true;
+  icon-theme: "Papirus";
+}
+
+@theme "/dev/null"
+@import "gruvbox.rasi"
+
+* {
+  bg: @gruvbox-bg;
+  bg-alt: @gruvbox-bg1;
+  bg-selected: @gruvbox-orange;
+  bg-urgent: @gruvbox-red;
+
+  fg: @gruvbox-fg;
+  fg-alt: @gruvbox-fg;
+  fg-selected: @gruvbox-bg;
+  fg-urgent: @gruvbox-red;
+  fg-placeholder: @gruvbox-bg4;
+
+  border: 0;
+  margin: 0;
+  padding: 0;
+  spacing: 0;
+}
+
+window {
+  width: 40%;
+  background-color: @gruvbox-bg;
+  border-radius: 50px;
+  padding: 25px 25px 20px 25px;
+  border: 2px;
+  border-color: @bg-selected;
+}
+
+element {
+  padding: 8px 12px;
+  border-radius: 999px;
+}
+
+element normal.normal {
+  background-color: @gruvbox-bg;
+  text-color: @gruvbox-fg;
+}
+
+element normal.urgent {
+  background-color: @gruvbox-bg;
+  text-color: @fg-urgent;
+}
+
+element normal.active {
+  background-color: @gruvbox-bg;
+  text-color: @gruvbox-fg;
+}
+
+element alternate.normal {
+  background-color: @gruvbox-bg;
+  text-color: @gruvbox-fg;
+}
+
+element alternate.urgent {
+  background-color: @gruvbox-bg;
+  text-color: @fg-urgent;
+}
+
+element alternate.active {
+  background-color: @gruvbox-bg;
+  text-color: @gruvbox-fg;
+}
+
+element selected.normal {
+  background-color: @bg-selected;
+  text-color: @fg-selected;
+}
+
+element selected.urgent {
+  background-color: @bg-urgent;
+  text-color: @gruvbox-fg;
+}
+
+element selected.active {
+  background-color: @bg-selected;
+  text-color: @fg-selected;
+}
+
+element-text {
+  background-color: transparent;
+  highlight: inherit;
+  text-color: inherit;
+  vertical-align: 0.5;
+}
+
+element-icon {
+  size: 40;
+  padding: 0 10px 0 0;
+  background-color: transparent;
+  cursor: inherit;
+  text-color: inherit;
+}
+
+inputbar {
+  children: [ "prompt","entry" ];
+  background-color: @gruvbox-bg;
+}
+
+listview {
+  background-color: @gruvbox-bg;
+  columns: 1;
+  lines: 6;
+  padding: 12px 0;
+}
+
+mainbox {
+  children: [inputbar, listview];
+  background-color: @gruvbox-bg;
+  padding: 0;
+  border: 0;
+}
+
+prompt {
+  enabled: true;
+  padding: 12 12 0 12;
+  background-color: @gruvbox-bg;
+  text-color: @gruvbox-fg;
+}
+
+entry {
+  padding: 12px;
+  background-color: @gruvbox-bg;
+  text-color: @gruvbox-fg;
+  cursor: text;
+  spacing: 0;
+  placeholder-color: @fg-placeholder;
+  placeholder: "Search...";
+}
+
+scrollbar {
+  width: 4px;
+  padding: 0;
+  handle-width: 8px;
+  margin: 2px 10px;
+  background-color: @bg-alt;
+  border: 0;
+  border-radius: 999px;
+  handle-color: @bg-selected;
+}

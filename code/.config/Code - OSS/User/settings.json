@@ -1,0 +1,9 @@
+{
+  "workbench.colorTheme": "Gruvbox Dark Medium",
+  "editor.fontFamily": "'JetBrainsMono Nerd Font', monospace",
+  "editor.fontSize": 14,
+  "terminal.integrated.fontFamily": "'JetBrainsMono Nerd Font'",
+  "terminal.integrated.defaultProfile.linux": "zsh",
+  "workbench.startupEditor": "none",
+  "workbench.iconTheme": "vscode-icons"
+}

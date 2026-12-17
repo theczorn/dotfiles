@@ -1,0 +1,31 @@
+-- Gruvbox Dark palette (bright accents).
+-- Values are bare hex so they can be used in rgb(...) or rgba(...ee) strings.
+-- Example: "rgba(" .. c.orange .. "ee)"
+return {
+  bghard = "1d2021",
+  bg = "282828",
+  bg1 = "3c3836",
+  bg2 = "504945",
+  bg3 = "665c54",
+  bg4 = "7c6f64",
+  gray = "928374",
+  fg4 = "a89984",
+  fg3 = "bdae93",
+  fg2 = "d5c4a1",
+  fg = "ebdbb2",
+  fg0 = "fbf1c7",
+  red = "fb4934",
+  green = "b8bb26",
+  yellow = "fabd2f",
+  blue = "83a598",
+  purple = "d3869b",
+  aqua = "8ec07c",
+  orange = "fe8019",
+  darkred = "cc241d",
+  darkgreen = "98971a",
+  darkyellow = "d79921",
+  darkblue = "458588",
+  darkpurple = "b16286",
+  darkaqua = "689d6a",
+  darkorange = "d65d0e",
+}

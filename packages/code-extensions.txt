@@ -1,0 +1,6 @@
+# Code - OSS extensions (from the Open VSX store), installed by bootstrap.sh with
+#   code --install-extension <publisher.name>
+# Find IDs at https://open-vsx.org
+
+# Gruvbox Dark Medium color theme
+jdinhlife.gruvbox

@@ -1,0 +1,162 @@
+{
+  "position": "top",
+  "modules-left": [
+    "hyprland/workspaces",
+    "mpris"
+  ],
+  "modules-center": [
+    "hyprland/window"
+  ],
+  "modules-right": [
+    "custom/updates",
+    "cpu",
+    "memory",
+    "temperature",
+    "custom/weather",
+    "network",
+    "bluetooth",
+    "pulseaudio",
+    "idle_inhibitor",
+    "power-profiles-daemon",
+    "clock",
+    "custom/notification"
+  ],
+  "clock": {
+    "format": "<span>  </span>{:%a %d    %I:%M %p}",
+    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+  },
+  "network": {
+    "format-wifi": "<span>{icon} </span>",
+    "format-ethernet": "<span>󰈀 </span>",
+    "format-linked": "<span>󰤫 </span>",
+    "format-disconnected": "<span>󰤮 </span>",
+    "tooltip-format-wifi": "{essid}\n{ifname}\nSignal Strength: {signalStrength}%\nIP: {ipaddr}",
+    "format-icons": [
+      "󰤯",
+      "󰤟",
+      "󰤢",
+      "󰤥",
+      "󰤨"
+    ],
+    "on-click": "kitty --single-instance -e nmtui"
+  },
+  "pulseaudio": {
+    "format": "{icon}",
+    "format-muted": "",
+    "format-icons": {
+      "default": [
+        "",
+        "",
+        " "
+      ]
+    },
+    "tooltip-format": "Volume: {volume}%",
+    "on-click": "pavucontrol"
+  },
+  "bluetooth": {
+    "format": "<span size='13000'>󰂯</span>",
+    "format-connected": "<span size='13000'>󰂱</span>",
+    "format-connected-battery": "<span size='13000'>󰂱</span>",
+    "format-on": "<span size='13000'>󰂯</span>",
+    "format-off": "<span size='13000'>󰂲</span>",
+    "format-disabled": "",
+    "tooltip": true,
+    "tooltip-format": "{status}",
+    "tooltip-format-connected": "{device_alias} {status} {device_battery_percentage}%",
+    "on-click": "kitty --single-instance -e bluetui"
+  },
+  "cpu": {
+    "format": "<span>  </span>{usage}%",
+    "tooltip": true,
+    "interval": 1,
+    "on-click": "plasma-systemmonitor"
+  },
+  "memory": {
+    "format": "<span>  </span>{}%",
+    "interval": 1,
+    "on-click": "plasma-systemmonitor"
+  },
+  "custom/notification": {
+    "tooltip": false,
+    "format": "{icon}",
+    "format-icons": {
+      "notification": "󰂚<span></span>",
+      "none": "󰂚",
+      "dnd-notification": "󰂛<span></span>",
+      "dnd-none": "󰂛",
+      "inhibited-notification": "<span></span>",
+      "inhibited-none": "",
+      "dnd-inhibited-notification": "<span></span>",
+      "dnd-inhibited-none": ""
+    },
+    "return-type": "json",
+    "exec-if": "which swaync-client",
+    "exec": "swaync-client -swb",
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "escape": true
+  },
+  "custom/weather": {
+    "format": "{}°",
+    "tooltip": true,
+    "interval": 3600,
+    "exec-if": "which wttrbar",
+    "exec": "wttrbar --ampm --fahrenheit --mph --nerd --date-format \"%a, %b %d, %Y\"",
+    "return-type": "json"
+  },
+  "mpris": {
+    "format": "{player_icon}   {dynamic}",
+    "format-paused": "{status_icon}  {dynamic}",
+    "dynamic-order": [
+      "title",
+      "artist"
+    ],
+    "title-len": 25,
+    "dynamic-len": 45,
+    "player-icons": {
+      "default": "󰐊",
+      "spotify": "",
+      "firefox": "󰈹",
+      "chromium": "󰀵"
+    },
+    "status-icons": {
+      "paused": "󰏤"
+    }
+  },
+  "custom/updates": {
+    "format": "{}",
+    "return-type": "json",
+    "interval": 1800,
+    "exec": "~/.config/waybar/scripts/updates.sh",
+    "on-click": "kitty --single-instance -e sh -c 'yay -Syu; read -n1 -p \"Done. Press any key.\"'",
+    "tooltip": true
+  },
+  "temperature": {
+    "thermal-zone": 0,
+    "critical-threshold": 85,
+    "format": "<span> </span>{temperatureC}°C",
+    "format-critical": "<span> </span>{temperatureC}°C",
+    "interval": 5,
+    "on-click": "plasma-systemmonitor"
+  },
+  "power-profiles-daemon": {
+    "format": "{icon}",
+    "tooltip-format": "Power profile: {profile}",
+    "tooltip": true,
+    "format-icons": {
+      "default": "",
+      "performance": "󰓅",
+      "balanced": "󰾅",
+      "power-saver": "󰌪"
+    }
+  },
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "activated": "󰅶",
+      "deactivated": "󰾪"
+    },
+    "tooltip-format-activated": "Idle inhibited (caffeine on)",
+    "tooltip-format-deactivated": "Idle normal"
+  }
+}

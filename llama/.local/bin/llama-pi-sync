@@ -1,0 +1,71 @@
+#!/usr/bin/env bash
+# llama-pi-sync — write pi's model list from the llama.cpp settings file.
+#
+# Reads  ~/.config/llama-server/llama-server.env
+# Writes ~/.pi/agent/models.json   (only the "llamacpp" provider; others are kept)
+#        ~/.pi/agent/settings.json (defaultProvider / defaultModel)
+#
+# Run it after changing the model or context size, then restart the server:
+#   llama-pi-sync && systemctl --user restart llama-server
+
+set -euo pipefail
+
+ENV_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/llama-server/llama-server.env"
+PI_DIR="$HOME/.pi/agent"
+MODELS="$PI_DIR/models.json"
+SETTINGS="$PI_DIR/settings.json"
+
+command -v jq >/dev/null || { echo "llama-pi-sync: jq is required" >&2; exit 1; }
+[[ -f "$ENV_FILE" ]] || { echo "llama-pi-sync: $ENV_FILE not found" >&2; exit 1; }
+
+set -a
+# shellcheck disable=SC1090
+source "$ENV_FILE"
+set +a
+
+if [[ -z "${LLAMA_ARG_HF_REPO:-}" && -z "${LLAMA_ARG_MODEL:-}" ]]; then
+    echo "llama-pi-sync: no model set yet in $ENV_FILE (LLAMA_ARG_HF_REPO is empty)."
+    echo "               Fill it in, then run: llama-pi-sync && systemctl --user restart llama-server"
+    exit 0
+fi
+
+ctx="${LLAMA_ARG_CTX_SIZE:?LLAMA_ARG_CTX_SIZE missing}"
+max="${PI_MAX_TOKENS:-8192}"
+if (( max >= ctx )); then
+    echo "llama-pi-sync: PI_MAX_TOKENS ($max) must be smaller than LLAMA_ARG_CTX_SIZE ($ctx)." >&2
+    exit 1
+fi
+
+alias_name="${LLAMA_ARG_ALIAS:-local}"
+host="${LLAMA_ARG_HOST:-127.0.0.1}"
+port="${LLAMA_ARG_PORT:-8080}"
+reasoning="${PI_REASONING:-false}"
+
+provider=$(jq -n \
+    --arg url "http://$host:$port/v1" \
+    --arg id "$alias_name" \
+    --arg name "${PI_MODEL_NAME:-Local model (llama.cpp)}" \
+    --argjson ctx "$ctx" --argjson max "$max" --argjson reasoning "$reasoning" '
+{
+  baseUrl: $url,
+  api: "openai-completions",
+  apiKey: "none",
+  compat: { supportsDeveloperRole: false, supportsReasoningEffort: false },
+  models: [{
+    id: $id, name: $name, reasoning: $reasoning, input: ["text"],
+    contextWindow: $ctx, maxTokens: $max,
+    cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }
+  }]
+}')
+
+mkdir -p "$PI_DIR"
+# A symlink here would be a leftover from a stowed models.json; replace it.
+[[ -L "$MODELS" ]] && rm -f "$MODELS"
+[[ -f "$MODELS" ]] || echo '{"providers":{}}' > "$MODELS"
+jq --argjson p "$provider" '.providers.llamacpp = $p' "$MODELS" > "$MODELS.tmp" && mv "$MODELS.tmp" "$MODELS"
+
+[[ -f "$SETTINGS" ]] || echo '{}' > "$SETTINGS"
+jq --arg m "$alias_name" '.defaultProvider = "llamacpp" | .defaultModel = $m' "$SETTINGS" > "$SETTINGS.tmp" \
+    && mv "$SETTINGS.tmp" "$SETTINGS"
+
+echo "llama-pi-sync: pi now uses llamacpp/$alias_name at http://$host:$port/v1 (context $ctx, replies up to $max)."

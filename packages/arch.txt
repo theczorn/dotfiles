@@ -1,0 +1,61 @@
+# Arch / CachyOS packages from the official repositories (installed with pacman).
+# bootstrap.sh checks each name first: anything pacman can't find is tried in
+# the AUR with yay, and anything found in neither is skipped with a warning,
+# so one renamed package never stops the whole install.
+# Lines starting with # and blank lines are ignored.
+
+# Core command-line tools
+base-devel
+git
+stow
+zsh
+nano
+starship
+fzf
+zoxide
+eza
+bat
+ripgrep
+fd
+lazygit
+git-delta
+jq
+atuin
+fastfetch
+pkgfile
+
+# Terminal and font
+kitty
+ttf-jetbrains-mono-nerd
+
+# Code editor (Code - OSS, the open-source build of VS Code)
+code
+
+# Hyprland desktop
+hyprland
+hypridle
+hyprlock
+hyprpolkitagent
+xdg-desktop-portal-hyprland
+waybar
+rofi
+swaync
+awww
+cliphist
+wl-clipboard
+playerctl
+pavucontrol
+power-profiles-daemon
+lm_sensors
+pacman-contrib
+bluetui
+papirus-icon-theme
+adw-gtk-theme
+
+# KDE pieces the Hyprland setup uses (already present with KDE Plasma)
+breeze
+dolphin
+kwallet-pam
+ksshaskpass
+plasma-systemmonitor
+networkmanager

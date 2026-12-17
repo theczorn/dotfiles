@@ -1,0 +1,363 @@
+@import "gruvbox.css";
+
+* {
+  all: unset;
+  font-size: 14px;
+  transition: 200ms;
+}
+
+trough highlight {
+  background: @aqua;
+}
+
+scale {
+  margin: 0 7px;
+}
+
+scale trough {
+  margin: 0rem 1rem;
+  min-height: 8px;
+  min-width: 70px;
+  border-radius: 12.6px;
+}
+
+trough slider {
+  margin: -10px;
+  border-radius: 12.6px;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.8);
+  transition: all 0.2s ease;
+  background-color: @aqua;
+}
+
+trough slider:hover {
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.8), 0 0 8px @aqua;
+}
+
+trough {
+  background-color: @bg1;
+}
+
+/* notifications */
+.notification-background {
+  border: 2px solid @aqua;
+  border-radius: 16px;
+  margin: 18px;
+  background: @bg;
+  color: @fg;
+  padding: 0;
+}
+
+.notification-background .notification {
+  padding: 7px 10px;
+  border-radius: 16px;
+}
+
+.notification-background .notification.critical {
+  box-shadow: inset 0 0 7px 0 #fb4934;
+}
+
+.notification .notification-content {
+  margin: 7px;
+}
+
+.notification .notification-content overlay {
+  /* icons */
+  margin: 4px;
+}
+
+.notification-content .summary {
+  color: @fg;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.notification-content .time {
+  color: @fg3;
+}
+
+.notification-content .body {
+  color: @fg2;
+  font-size: 1.1rem;
+}
+
+.notification > *:last-child > * {
+  min-height: 3.4em;
+}
+
+.notification-background .close-button,
+.notification-group .notification-group-close-button .close-button {
+  margin: 7px;
+  padding: 2px;
+  border-radius: 50%;
+  color: @bg;
+  background-color: @aqua;
+}
+
+.notification-background .close-button:hover,
+.notification-group .notification-group-close-button .close-button:hover {
+  background-color: alpha(@aqua, 0.8);
+}
+
+.notification-background .close-button:active,
+.notification-group .notification-group-close-button .close-button:active {
+  background-color: alpha(@aqua, 0.6);
+}
+
+.notification .notification-action {
+  border-radius: 7px;
+  color: @fg;
+  box-shadow: inset 0 0 0 1px @aqua;
+  margin: 4px;
+  padding: 8px;
+  font-size: 0.2rem; /* controls the button size not text size*/
+}
+
+.notification .notification-action {
+  background-color: @bg1;
+}
+
+.notification .notification-action:hover {
+  background-color: @bg2;
+}
+
+.notification .notification-action:active {
+  background-color: @bg3;
+}
+
+.notification.critical progress {
+  background-color: @red;
+}
+
+.notification.low progress,
+.notification.normal progress {
+  background-color: @blue;
+}
+
+.notification progress,
+.notification trough,
+.notification progressbar {
+  border-radius: 999px;
+  padding: 3px 0;
+}
+
+/* control center */
+.control-center {
+  border: 2px solid @aqua;
+  border-radius: 12.6px;
+  background-color: @bghard;
+  color: @fg;
+  padding: 14px;
+}
+
+.control-center .notification-background {
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px @aqua;
+  margin: 4px 10px;
+  background-color: @bghard;
+}
+
+.control-center .notification-background .notification {
+  border-radius: 16px;
+  background-color: @bg;
+}
+
+.control-center .notification-background .notification.low {
+  opacity: 0.8;
+}
+
+.control-center .widget-title > label {
+  color: @fg;
+  font-size: 1.3em;
+}
+
+.control-center .widget-title button {
+  border-radius: 7px;
+  color: @bg;
+  background-color: @aqua;
+  box-shadow: none;
+  padding: 8px;
+  margin-right: 4px;
+}
+
+.control-center .widget-title button:hover {
+  background-color: alpha(@aqua, 0.8);
+}
+
+.control-center .widget-title button:active {
+  background-color: alpha(@aqua, 0.6);
+}
+
+.control-center .notification-group {
+  margin-top: 10px;
+}
+
+.control-center .notification-group:focus .notification-background {
+  background-color: @bg2;
+}
+
+scrollbar slider {
+  margin: -3px;
+  opacity: 0.8;
+}
+
+scrollbar trough {
+  margin: 2px 0;
+}
+
+/* dnd */
+.widget-dnd {
+  margin-top: 5px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+}
+
+.widget-dnd > switch {
+  font-size: initial;
+  border-radius: 8px;
+  background: @bg1;
+  box-shadow: none;
+}
+
+.widget-dnd > switch:checked {
+  background: @aqua;
+}
+
+.widget-dnd > switch slider {
+  background: @bg2;
+  border-radius: 8px;
+}
+
+/* mpris */
+.widget-mpris-player {
+  background: @bg1;
+  border-radius: 12.6px;
+  color: @fg;
+}
+
+.mpris-overlay {
+  background-color: @bg1;
+  opacity: 0.9;
+  padding: 15px 10px;
+}
+
+.widget-mpris-album-art {
+  -gtk-icon-size: 100px;
+  border-radius: 12.6px;
+  margin: 0 10px;
+}
+
+.widget-mpris-title {
+  font-size: 1.2rem;
+  color: @fg;
+}
+
+.widget-mpris-subtitle {
+  font-size: 1rem;
+  color: @fg2;
+}
+
+.widget-mpris button {
+  border-radius: 12.6px;
+  color: @fg;
+  margin: 0 5px;
+  padding: 2px;
+}
+
+.widget-mpris button image {
+  -gtk-icon-size: 1.8rem;
+}
+
+.widget-mpris button:hover {
+  background-color: @bg2;
+}
+
+.widget-mpris button:active {
+  background-color: @bg3;
+}
+
+.widget-mpris button:disabled {
+  opacity: 0.5;
+}
+
+.widget-menubar > box > .menu-button-bar > button > label {
+  font-size: 3rem;
+  padding: 0.5rem 2rem;
+}
+
+.widget-menubar > box > .menu-button-bar > :last-child {
+  color: @red;
+}
+
+.power-buttons button:hover,
+.powermode-buttons button:hover,
+.screenshot-buttons button:hover {
+  background: @bg1;
+}
+
+.control-center .widget-label > label {
+  color: @fg;
+  font-size: 2rem;
+}
+
+.widget-buttons-grid {
+  padding-top: 1rem;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button label {
+  font-size: 2.5rem;
+}
+
+.widget-volume {
+  padding: 1rem 0;
+}
+
+.widget-volume label {
+  font-size: 1.5rem;
+  color: @darkaqua;
+}
+
+.widget-volume trough highlight {
+  background: @darkaqua;
+}
+
+.widget-backlight trough highlight {
+  background: @yellow;
+}
+
+.widget-backlight label {
+  font-size: 1.5rem;
+  color: @yellow;
+}
+
+.widget-backlight .KB {
+  padding-bottom: 1rem;
+}
+
+.image {
+  padding-right: 0.5rem;
+}
+
+/* Quick-action grid buttons */
+.widget-buttons-grid > flowbox > flowboxchild > button {
+    background: alpha(@bg1, 0.6);
+    border-radius: 12px;
+    margin: 4px;
+    padding: 10px;
+    font-size: 1.2rem;
+    color: @fg;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+.widget-buttons-grid > flowbox > flowboxchild > button:hover {
+    background: @bg2;
+}
+.widget-buttons-grid > flowbox > flowboxchild > button.toggle:checked {
+    background: @aqua;
+    color: @bghard;
+}
+/* MPRIS card */
+.widget-mpris {
+    background: alpha(@bg1, 0.5);
+    border-radius: 16px;
+    padding: 8px;
+    margin: 8px;
+}

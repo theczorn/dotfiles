@@ -1,0 +1,93 @@
+# ==============================================================================
+# Preset: Gruvbox Rainbow
+# Created by: Starship Team (https://starship.rs/presets/gruvbox-rainbow)
+# Configured with Starship Studio: https://github.com/felipecm-br/starship-studio
+# ==============================================================================
+
+"$schema" = 'https://starship.rs/config-schema.json'
+
+format = """
+[](color_orange)\
+$os\
+$username\
+[](bg:color_yellow fg:color_orange)\
+$directory\
+[](fg:color_yellow bg:color_aqua)\
+$git_branch\
+$git_status\
+[](fg:color_aqua bg:color_bg1)\
+$time\
+[ ](fg:color_bg1)\
+$line_break$character"""
+
+palette = 'gruvbox_dark'
+
+[palettes.gruvbox_dark]
+color_fg0 = '#fbf1c7'
+color_bg1 = '#3c3836'
+color_aqua = '#689d6a'
+color_green = '#98971a'
+color_orange = '#d65d0e'
+color_purple = '#b16286'
+color_red = '#de6f6d'
+color_yellow = '#d79921'
+
+[os]
+disabled = false
+format = '[󰇥 ]($style)'
+style = "bg:color_orange fg:color_fg0"
+
+[username]
+show_always = true
+style_user = "bg:color_orange fg:color_fg0"
+style_root = "bg:color_orange fg:color_fg0"
+format = '[ $user ]($style)'
+
+[directory]
+style = "fg:color_fg0 bg:color_yellow"
+format = "[ $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+substitutions = [
+  { from = '^', to = "  ", regex = true }, # default path icon
+  { from = '^ ~/Documents(/|$)', to = "󰈙 Documents${1}", regex = true },
+  { from = '^ ~/Music(/|$)',     to = "󰝚 Music${1}", regex = true },
+  { from = '^ ~/Pictures(/|$)',  to = "  Pictures${1}",  regex = true },
+  { from = '^ ~/Project(/|$)', to = "󰲋 Project${1}", regex = true },  
+]
+
+[git_branch]
+symbol = ""
+style = "bg:color_aqua"
+format = '[[ $symbol $branch ](fg:color_fg0 bg:color_aqua)]($style)'
+
+[git_status]
+style = "bg:color_aqua"
+format = '[[($all_status$ahead_behind )](fg:color_fg0 bg:color_aqua)]($style)'
+
+[jj_bookmark]
+symbol = ""
+style = "bg:color_aqua"
+format = '[[ $symbol $bookmark(@$remote)$diverged( \\(+$overflow_count others\\)) ](fg:color_fg0 bg:color_aqua)]($style)'
+
+[jj_status]
+style = "bg:color_aqua"
+format = '[[($all )](fg:color_fg0 bg:color_aqua)]($style)'
+
+[time]
+disabled = false
+time_format = "%R"
+style = "bg:color_bg1"
+format = '[[  $time ](fg:color_fg0 bg:color_bg1)]($style)'
+
+[line_break]
+disabled = false
+
+[character]
+disabled = false
+success_symbol = '[](bold fg:color_green)'
+error_symbol = '[ ](bold fg:color_red)'
+vimcmd_symbol = '[](bold fg:color_green)'
+vimcmd_replace_one_symbol = '[](bold fg:color_purple)'
+vimcmd_replace_symbol = '[](bold fg:color_purple)'
+vimcmd_visual_symbol = '[](bold fg:color_yellow)'

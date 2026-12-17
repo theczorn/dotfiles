@@ -1,0 +1,33 @@
+# nano settings. nano is the default editor (the one git and other programs open).
+# The shortcuts are nano's usual ones, listed along the bottom of the screen
+# (^ means Ctrl, M- means Alt). The most used:
+#   Ctrl+O save   Ctrl+X quit   Ctrl+W search   Ctrl+K cut line   Ctrl+U paste
+#   Alt+U undo    Alt+E redo    Ctrl+G help
+# All options: `man nanorc`
+
+# Colors for code and config files (the syntax files ship with nano)
+include "/usr/share/nano/*.nanorc"
+include "/usr/share/nano/extra/*.nanorc"
+
+# Line numbers on the left, and a position bar on the right
+set linenumbers
+set indicator
+
+# Let the mouse place the cursor and select text
+set mouse
+
+# Keep the indentation of the line above when you press Enter
+set autoindent
+
+# Remember where you were in each file
+set positionlog
+
+# Gruvbox-ish interface colors
+set titlecolor bold,black,yellow
+set statuscolor bold,black,orange
+set promptcolor black,yellow
+set numbercolor gray
+set selectedcolor black,yellow
+set keycolor bold,orange
+set functioncolor normal
+set errorcolor bold,white,red

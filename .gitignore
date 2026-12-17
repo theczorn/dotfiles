@@ -1,0 +1,6 @@
+.DS_Store
+docs/superpowers/**
+
+# Machine-local files that must never be committed
+*.tmp
+.local_env

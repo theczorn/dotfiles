@@ -1,0 +1,3 @@
+# Flatpak apps (flatpak install flathub <app-id>). Empty for now.
+# bootstrap.sh installs these only if flatpak itself is installed.
+# Use reverse-DNS app IDs; find one with: flatpak search <name>

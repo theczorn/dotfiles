@@ -1,0 +1,20 @@
+# AUR packages (installed with yay; yay also handles any that have since moved
+# into the official repos). Some of these build on your machine and take a while,
+# llama.cpp-cuda most of all.
+#
+# "# skip-if: <command>" at the end of a line: if that command already exists
+# (you installed the app some other way), the package is skipped and yours is kept.
+
+# Desktop extras
+swayosd-git
+hyprshot
+hyprshutdown
+rofimoji
+
+# AI tools
+pi-coding-agent-bin   # skip-if: pi
+t3code-bin
+# precomp llama.cpp built for NVIDIA graphics cards (CUDA). Arch's own `llama-cpp` package
+# runs on the processor only and clashes with this one: remove it first with
+#   sudo pacman -Rns llama-cpp
+llama.cpp-cuda-bin

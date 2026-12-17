@@ -1,0 +1,19 @@
+[Unit]
+Description=llama.cpp server (local AI model for pi)
+Documentation=https://github.com/ggml-org/llama.cpp/tree/master/tools/server
+
+[Service]
+Type=simple
+# All settings live in this one file (model, context size, port).
+EnvironmentFile=%h/.config/llama-server/llama-server.env
+# Stay off quietly until a model is set in the settings file.
+ExecCondition=/usr/bin/test -n "${LLAMA_ARG_HF_REPO}${LLAMA_ARG_MODEL}"
+# Finds llama-server whether it came from a package (/usr/bin) or you built it
+# yourself (/usr/local/bin or ~/.local/bin).
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin
+ExecStart=/usr/bin/env llama-server
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target
