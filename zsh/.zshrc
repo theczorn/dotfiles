@@ -161,3 +161,59 @@ fi
 if (( $+commands[fastfetch] )) && [[ $SHLVL -eq 1 ]]; then
   fastfetch --config neofetch
 fi
+
+# ---------------------------------------------------------------------------
+# Custom Keybinds
+# ---------------------------------------------------------------------------
+  # Del / Backspace delete the selection if there is one, else one character
+  _sel-delete-char() { if (( REGION_ACTIVE )); then zle kill-region; else zle delete-char; fi }
+  _sel-backward-delete-char() { if (( REGION_ACTIVE )); then zle kill-region; else zle backward-delete-char; fi }
+  zle -N _sel-delete-char
+  zle -N _sel-backward-delete-char
+  bindkey '^[[3~' _sel-delete-char
+  bindkey '^?'    _sel-backward-delete-char
+  # Typing replaces the selection
+  _sel-self-insert() { (( REGION_ACTIVE )) && zle kill-region; zle .self-insert }
+  zle -N self-insert _sel-self-insert
+  # Ctrl+Shift+C copies the selection to the clipboard (OSC 52). Kitty sends this
+  # key here only when nothing is selected with the mouse (copy_or_noop in kitty.conf).
+  _sel-copy() {
+    (( REGION_ACTIVE )) || return 0
+    local a=$(( MARK < CURSOR ? MARK : CURSOR )) b=$(( MARK > CURSOR ? MARK : CURSOR ))
+    printf '\e]52;c;%s\a' "$(print -rn -- "${BUFFER[a+1,b]}" | base64 | tr -d '\n')" > /dev/tty
+  }
+  zle -N _sel-copy
+  bindkey '^[[99;6u' _sel-copy
+  # Pasting replaces the selection
+  _sel-bracketed-paste() { (( REGION_ACTIVE )) && zle kill-region; zle .bracketed-paste }
+  zle -N bracketed-paste _sel-bracketed-paste
+  # Moving without Shift clears the selection. _sel-move-<widget> runs <widget>.
+  _sel-move() { REGION_ACTIVE=0; zle ${WIDGET#_sel-move-} }
+  zle -N _sel-move-beginning-of-line _sel-move
+  zle -N _sel-move-end-of-line       _sel-move
+  zle -N _sel-move-backward-char     _sel-move
+  zle -N _sel-move-forward-char      _sel-move
+  # Home (normal mode, application mode, tmux/screen)
+  bindkey '^[[H'     _sel-move-beginning-of-line
+  bindkey '^[OH'     _sel-move-beginning-of-line
+  bindkey '^[[1~'    _sel-move-beginning-of-line
+  # End
+  bindkey '^[[F'     _sel-move-end-of-line
+  bindkey '^[OF'     _sel-move-end-of-line
+  bindkey '^[[4~'    _sel-move-end-of-line
+  # Left / Right (normal mode, application mode)
+  bindkey '^[[D'     _sel-move-backward-char
+  bindkey '^[OD'     _sel-move-backward-char
+  bindkey '^[[C'     _sel-move-forward-char
+  bindkey '^[OC'     _sel-move-forward-char
+  # Shift+Home/End/Left/Right select; moving back over the selection shrinks it.
+  # _sel-extend-<widget> starts a selection if there is none, then runs <widget>.
+  _sel-extend() { (( REGION_ACTIVE )) || zle set-mark-command; zle ${WIDGET#_sel-extend-} }
+  zle -N _sel-extend-beginning-of-line _sel-extend
+  zle -N _sel-extend-end-of-line       _sel-extend
+  zle -N _sel-extend-backward-char     _sel-extend
+  zle -N _sel-extend-forward-char      _sel-extend
+  bindkey '^[[1;2H'  _sel-extend-beginning-of-line
+  bindkey '^[[1;2F'  _sel-extend-end-of-line
+  bindkey '^[[1;2D'  _sel-extend-backward-char
+  bindkey '^[[1;2C'  _sel-extend-forward-char
