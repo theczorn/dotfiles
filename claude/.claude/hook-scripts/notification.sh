@@ -11,6 +11,11 @@ TITLE=$(echo "$INPUT" | jq -r '.title // "Claude Code"')
 MESSAGE=$(echo "$INPUT" | jq -r '.message // "Notification"')
 NOTIFICATION_TYPE=$(echo "$INPUT" | jq -r '.notification_type // "unknown"')
 
+# Input requests are already notified by the terminal (Kitty); don't duplicate them
+case "$NOTIFICATION_TYPE" in
+  permission_prompt|idle_prompt|elicitation_dialog) exit 0 ;;
+esac
+
 # Check which notification system is available
 if command -v notify-send &> /dev/null; then
   # Linux: use notify-send
