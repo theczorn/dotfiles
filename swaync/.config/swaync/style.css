@@ -304,6 +304,8 @@ scrollbar trough {
 }
 
 .widget-buttons-grid > flowbox > flowboxchild > button label {
+  /* Propo: icon advance = glyph width, so GTK centers the ink, not a narrower cell */
+  font-family: "JetBrainsMono Nerd Font Propo";
   font-size: 2.5rem;
 }
 
@@ -343,6 +345,8 @@ scrollbar trough {
     border-radius: 12px;
     margin: 4px;
     padding: 10px;
+    /* wider than any icon, so every button starts equal and the row splits evenly */
+    min-width: 80px;
     font-size: 1.2rem;
     color: @fg;
     transition: background 0.2s ease, color 0.2s ease;

@@ -87,7 +87,7 @@
       "device": "nvidia_wmi_ec_backlight"
     },
     "buttons-grid": {
-      "buttons-per-row": 5,
+      "buttons-per-row": 4,
       "actions": [
         {
           "label": "󰤨",
@@ -101,12 +101,7 @@
           "type": "toggle",
           "active": true,
           "command": "sh -c '[[ $SWAYNC_TOGGLE_STATE == true ]] && rfkill unblock bluetooth || rfkill block bluetooth'",
-          "update-command": "sh -c 'rfkill list bluetooth | grep -q \"Soft blocked: yes\" && echo false || echo true'"
-        },
-        {
-          "label": "󰍉",
-          "type": "command",
-          "command": "hyprpicker -a"
+          "update-command": "sh -c 'rfkill list bluetooth | grep -q Soft.blocked:.yes && echo false || echo true'"
         },
         {
           "label": "󰹑",
