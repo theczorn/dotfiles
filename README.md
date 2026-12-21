@@ -112,7 +112,7 @@ shortcuts are refreshed.
 
 | Keys | Does |
 |---|---|
-| Super+Enter (or Super+A) | terminal (Kitty) |
+| Super+Enter | terminal (Kitty) |
 | Super+Space | search and open apps |
 | Super+Tab | jump to an open window |
 | Super+E | file manager (Dolphin) |
@@ -121,21 +121,20 @@ shortcuts are refreshed.
 | Super+F | fullscreen |
 | Super+V | float the window above the others |
 | Super+R | flip a split from side-by-side to top-and-bottom |
-| Super+arrows or Super+H/J/K/L | move between windows |
+| Super+arrows | move between windows |
 | Super+1…0 | switch workspace (virtual desktop) |
 | Super+Shift+1…0 | send window to that workspace |
 | Super+scroll wheel | next/previous workspace |
 | Super+drag (main button) | move a window |
 | Super+drag (other button) | resize a window |
-| Super+S / Super+Shift+S | show/hide the scratchpad / send window to it |
 | Super+Shift+V | clipboard history |
 | Super+Shift+W | next wallpaper |
 | Print / Ctrl+Print / Ctrl+Shift+Print | screenshot: screen / window / drag an area |
-| Super+Shift+L | lock the screen |
+| Super+L | lock the screen |
 | Super+M | log out (asks apps to close properly first) |
 
 Your mouse is set left-handed (buttons swapped).
-Idle: locks after 5 min, screen off at 5½, sleep at 30.
+Idle: locks after 5 min, screen off at 5½. It never sleeps on its own.
 
 **Top bar clicks**: updates number → install updates; CPU / memory / temperature
 → KDE System Monitor; Wi-Fi → `nmtui`; Bluetooth → `bluetui`; speaker → volume
