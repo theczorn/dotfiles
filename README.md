@@ -137,8 +137,9 @@ Your mouse is set left-handed (buttons swapped).
 Idle: locks after 5 min, screen off at 5½. It never sleeps on its own.
 
 **Top bar**: hover the Arch logo for app launchers, the speaker for a volume
-slider, Wi-Fi for Bluetooth, the bell for the system tray. Clicks: Wi-Fi →
-`nmtui`; Bluetooth → `bluetui`; speaker → volume mixer; bell → notification
+slider, the bell for the system tray. Clicks: Wi-Fi → System Settings › Wi-Fi &
+Internet; Bluetooth → System Settings › Bluetooth (right-click: on/off, pair,
+send a file); speaker → volume mixer; bell → notification
 panel (right-click: do not disturb). An orange pill shows while Vorta runs a
 backup; click it to open Vorta.
 

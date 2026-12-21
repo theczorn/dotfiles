@@ -46,10 +46,6 @@
   },
   "group/connections": {
     "orientation": "horizontal",
-    "drawer": {
-      "transition-duration": 500,
-      "transition-left-to-right": false
-    },
     "modules": [
       "network",
       "bluetooth"
@@ -113,8 +109,8 @@
     "on-click": "uwsm app -- com.borgbase.Vorta.desktop"
   },
   "mpris": {
-    "format": "{player_icon}   {dynamic}",
-    "format-paused": "{status_icon}  {dynamic}",
+    "format": "<span size='13.5pt'>{player_icon}</span>   {dynamic}",
+    "format-paused": "<span size='13.5pt'>{status_icon}</span>  {dynamic}",
     "dynamic-order": [
       "title",
       "artist"
@@ -132,13 +128,10 @@
     }
   },
   "hyprland/workspaces": {
-    "format": "{icon} {windows}",
+    "format": "{icon}{windows}",
     "on-click": "activate",
-    "persistent-workspaces": {
-      "*": 5
-    },
     "show-special": true,
-    "window-rewrite-default": "󰊠",
+    "window-rewrite-default": "󰖯",
     "window-rewrite": {
       "kitty": "󰆍",
       "class<.*code.*>": "󰨞",
@@ -151,10 +144,7 @@
       "pavucontrol": "󱕂"
     },
     "format-icons": {
-      "active": "󰮯",
-      "special": "󱁂",
-      "default": "󰊠",
-      "urgent": "󰧵",
+      "default": "",
       "empty": ""
     }
   },
@@ -193,7 +183,7 @@
     "tooltip-format-wifi": "{essid} ({signalStrength}%)\nIP: {ipaddr}",
     "tooltip-format-ethernet": "{ifname}\nIP: {ipaddr}",
     "tooltip-format-disconnected": "No connection",
-    "on-click": "uwsm app -- kitty --single-instance -e nmtui"
+    "on-click": "uwsm app -- systemsettings kcm_networkmanagement"
   },
   "bluetooth": {
     "format": "󰂯",
@@ -204,10 +194,17 @@
     "tooltip-format-connected": "{num_connections} connected:\n{device_enumerate}",
     "tooltip-format-enumerate-connected": "{device_alias}",
     "tooltip-format-enumerate-connected-battery": "{device_alias} ({device_battery_percentage}%)",
-    "on-click": "uwsm app -- kitty --single-instance -e bluetui"
+    "on-click": "uwsm app -- systemsettings kcm_bluetooth",
+    "menu": "on-click-right",
+    "menu-file": "~/.config/waybar/bluetooth_menu.xml",
+    "menu-actions": {
+      "toggle": "rfkill toggle bluetooth",
+      "pair": "uwsm app -- bluedevil-wizard",
+      "sendfile": "uwsm app -- bluedevil-sendfile"
+    }
   },
   "clock": {
-    "format": "<span>  </span>{:%a %d    %I:%M %p}",
+    "format": "<span size='13.5pt'>  </span>{:%a %d    %I:%M %p}",
     "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
   },
   "custom/notification": {
@@ -231,7 +228,7 @@
     "escape": true
   },
   "tray": {
-    "icon-size": 16,
+    "icon-size": 18,
     "spacing": 10,
     "show-passive-items": true
   }
