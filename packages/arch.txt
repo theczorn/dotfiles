@@ -33,6 +33,7 @@ code
 
 # Hyprland desktop
 hyprland
+uwsm
 hypridle
 hyprlock
 hyprpolkitagent

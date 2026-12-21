@@ -1,0 +1,30 @@
+# Environment for the "Hyprland (uwsm-managed)" session. uwsm reads this
+# before Hyprland starts and hands it to Hyprland, systemd and D-Bus, so every
+# app and service in the session sees the same values.
+
+# Cursor: the "default" theme chosen in KDE's cursor settings
+# (~/.icons/default/index.theme, which inherits Bibata-Modern-Ice).
+export XCURSOR_THEME=default
+export XCURSOR_SIZE=24
+export HYPRCURSOR_SIZE=24
+
+# Apps built with Qt (KDE apps) follow KDE's styling and run natively on Wayland.
+export QT_QPA_PLATFORMTHEME=kde
+export QT_QPA_PLATFORM=wayland
+export XDG_MENU_PREFIX=plasma-
+export GSK_RENDERER=gl
+
+# Electron apps (Discord, Obsidian, ...) run natively on Wayland.
+export ELECTRON_OZONE_PLATFORM_HINT=auto
+export BROWSER=firefox
+
+# NVIDIA: the current Hyprland wiki asks only for NVIDIA's proprietary driver
+# with the open kernel modules, which the CachyOS installer sets up. No extra
+# environment variables are added here on purpose.
+
+# SSH keys: one ssh-agent per login, so a key's passphrase is asked once and
+# then remembered (KDE's ksshaskpass shows the pop-up). bootstrap.sh switches
+# the agent on.
+export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
+export SSH_ASKPASS=/usr/bin/ksshaskpass
+export SSH_ASKPASS_REQUIRE=prefer

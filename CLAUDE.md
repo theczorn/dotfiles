@@ -44,6 +44,13 @@ themed Gruvbox Dark. macOS support is stubbed (Brewfile) and untested.
   `hyprctl dispatch dpms off` form does not work. In binds prefer native
   dispatchers (`hl.dsp.workspace.toggle_special("magic")`).
   `hl.dsp.window.close()` is a polite close; `hl.dsp.window.kill()` is SIGKILL.
+- **Hyprland runs under uwsm** ("Hyprland (uwsm-managed)" at login). Session
+  environment variables go in `hyprland/.config/uwsm/env`, not `hl.env()`.
+  Long-running programs either are systemd services attached to
+  `wayland-session-xdg-autostart@hyprland.desktop.target` (bootstrap.sh, never plain
+  `enable`: that also starts them under Plasma) or start via `uwsm app -- …`.
+  Not `wayland-session@…target`: it is ordered before graphical-session.target
+  while the services start after it, and systemd drops them to break the cycle.
 
 ## Cleanup
 

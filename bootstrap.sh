@@ -606,6 +606,13 @@ setup_linux_services() {
                 break
             fi
         done
+        # Hyprland's top bar, notifications, idle/lock manager and admin-password
+        # pop-up run as services of the uwsm Hyprland session only. Their own
+        # "enable" would hook them to graphical-session.target, which Plasma
+        # starts too, so they would also appear in KDE.
+        systemctl --user add-wants wayland-session-xdg-autostart@hyprland.desktop.target \
+            waybar.service swaync.service hypridle.service hyprpolkitagent.service \
+            >/dev/null 2>&1 && print_success "Hyprland session services attached (uwsm)."
     fi
     return 0
 }
@@ -641,6 +648,6 @@ post_stow
 print_section "Done"
 print_info "Log out and back in (or reboot) so zsh becomes your shell."
 print_info "Run tools/cleanup.sh only after that fresh login."
-print_info "At the login screen, pick 'Hyprland' to try the tiled desktop, or 'Plasma' for KDE."
+print_info "At the login screen, pick 'Hyprland (uwsm-managed)' to try the tiled desktop, or 'Plasma' for KDE."
 print_info "Your llama.cpp model is still a placeholder: see ~/.config/llama-server/llama-server.env"
  

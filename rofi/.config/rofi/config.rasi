@@ -4,6 +4,8 @@ configuration {
   drun-display-format: "{icon} {name}";
   font: "JetBrainsMono Nerd Font Bold 13";
   modi: "window,drun";
+  // Launched apps get their own systemd unit under uwsm (see autostart.lua).
+  run-command: "uwsm app -- {cmd}";
   
   // enabling the icons
   show-icons: true;

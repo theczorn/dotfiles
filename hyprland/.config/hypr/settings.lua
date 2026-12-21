@@ -5,27 +5,8 @@ local c = require("gruvbox")
 -- Run `hyprctl monitors all` to see names and modes if you ever need to pin one.
 hl.monitor({ output = "", mode = "highrr", position = "auto", scale = "auto" })
 
--- Cursor: KDE's Breeze cursor (installed with KDE Plasma).
-hl.env("XCURSOR_THEME", "breeze_cursors")
-hl.env("XCURSOR_SIZE", "24")
-hl.env("HYPRCURSOR_SIZE", "24")
-
--- Apps built with Qt (KDE apps) follow KDE's styling and run natively on Wayland.
-hl.env("QT_QPA_PLATFORMTHEME", "kde")
-hl.env("QT_QPA_PLATFORM", "wayland")
-hl.env("XDG_MENU_PREFIX", "plasma-")
-hl.env("GSK_RENDERER", "gl")
-
--- NVIDIA: the current Hyprland wiki asks only for NVIDIA's proprietary driver
--- with the open kernel modules, which the CachyOS installer sets up. No extra
--- environment variables are added here on purpose.
-
--- SSH keys: one ssh-agent per login, so a key's passphrase is asked once and
--- then remembered (KDE's ksshaskpass shows the pop-up). bootstrap.sh switches
--- the agent on. 1000 is the user ID of the first account on the machine.
-hl.env("SSH_AUTH_SOCK", "/run/user/1000/ssh-agent.socket")
-hl.env("SSH_ASKPASS", "/usr/bin/ksshaskpass")
-hl.env("SSH_ASKPASS_REQUIRE", "prefer")
+-- Environment variables (cursor, Qt, SSH agent) live in ~/.config/uwsm/env,
+-- which uwsm loads before Hyprland starts.
 
 hl.config({
   xwayland = {

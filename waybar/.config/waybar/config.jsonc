@@ -38,7 +38,7 @@
       "󰤥",
       "󰤨"
     ],
-    "on-click": "kitty --single-instance -e nmtui"
+    "on-click": "uwsm app -- kitty --single-instance -e nmtui"
   },
   "pulseaudio": {
     "format": "{icon}",
@@ -51,7 +51,7 @@
       ]
     },
     "tooltip-format": "Volume: {volume}%",
-    "on-click": "pavucontrol"
+    "on-click": "uwsm app -- pavucontrol"
   },
   "bluetooth": {
     "format": "<span size='13000'>󰂯</span>",
@@ -63,7 +63,7 @@
     "tooltip": true,
     "tooltip-format": "{status}",
     "tooltip-format-connected": "{device_alias} {status} {device_battery_percentage}%",
-    "on-click": "kitty --single-instance -e bluetui"
+    "on-click": "uwsm app -- kitty --single-instance -e bluetui"
   },
   "cpu": {
     "format": "<span>  </span>{usage}%",
@@ -128,7 +128,7 @@
     "return-type": "json",
     "interval": 1800,
     "exec": "~/.config/waybar/scripts/updates.sh",
-    "on-click": "kitty --single-instance -e sh -c 'yay -Syu; read -n1 -p \"Done. Press any key.\"'",
+    "on-click": "uwsm app -- kitty --single-instance -e sh -c 'yay -Syu; read -n1 -p \"Done. Press any key.\"'",
     "tooltip": true
   },
   "temperature": {

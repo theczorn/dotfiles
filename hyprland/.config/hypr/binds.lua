@@ -1,6 +1,7 @@
 -- Keyboard shortcuts. SUPER is the Windows key.
-local terminal = "kitty --single-instance"
-local file_manager = "dolphin"
+-- "uwsm app --" runs each app in its own systemd unit (see autostart.lua).
+local terminal = "uwsm app -- kitty --single-instance"
+local file_manager = "uwsm app -- dolphin"
 local menu = "rofi -show drun"
 local windows = "rofi -show window"
 local main_mod = "SUPER"

@@ -24,8 +24,8 @@ in one folder under git means a new machine can get the whole setup with one scr
    and changing your shell asks once). Building `llama.cpp-cuda` for your graphics
    card takes a long while; that's normal. It's safe to run the script again at
    any time.
-4. **Log out and back in.** On the login screen, pick **Hyprland** for the tiled
-   desktop or **Plasma** for normal KDE.
+4. **Log out and back in.** On the login screen, pick **Hyprland (uwsm-managed)** for
+   the tiled desktop or **Plasma** for normal KDE.
 5. **One-time sign-ins and choices** (any order, whenever you're ready):
    - `claude` in a terminal: sign in to Claude Code.
    - Pick a local AI model: see [Local AI](#local-ai-llamacpp--pi).
