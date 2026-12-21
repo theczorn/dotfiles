@@ -82,7 +82,7 @@ The shortcut and the file in this repo are the same file: edit either one.
 | `yay` | warning when an AUR package changes owner | `~/.config/yay/init.lua` |
 | `hyprland` | tiled desktop, shortcuts, lock screen, idle timing | `~/.config/hypr/` |
 | `waybar` | top bar | `~/.config/waybar/` |
-| `rofi` | app launcher, window list, clipboard, emoji | `~/.config/rofi/` |
+| `rofi` | app launcher, window list, clipboard | `~/.config/rofi/` |
 | `swaync` | notifications | `~/.config/swaync/` |
 | `swayosd` | volume bubble | `~/.config/swayosd/` |
 
@@ -129,7 +129,6 @@ shortcuts are refreshed.
 | Super+drag (other button) | resize a window |
 | Super+S / Super+Shift+S | show/hide the scratchpad / send window to it |
 | Super+Shift+V | clipboard history |
-| Super+. | emoji picker |
 | Super+Shift+W | next wallpaper |
 | Print / Ctrl+Print / Ctrl+Shift+Print | screenshot: screen / window / drag an area |
 | Super+Shift+L | lock the screen |

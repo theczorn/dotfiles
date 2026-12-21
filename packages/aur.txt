@@ -6,10 +6,8 @@
 # (you installed the app some other way), the package is skipped and yours is kept.
 
 # Desktop extras
-swayosd-git
 hyprshot
 hyprshutdown
-rofimoji
 
 # AI tools
 pi-coding-agent-bin   # skip-if: pi

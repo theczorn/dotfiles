@@ -9,15 +9,9 @@
   ],
   "modules-right": [
     "custom/updates",
-    "cpu",
-    "memory",
-    "temperature",
-    "custom/weather",
     "network",
     "bluetooth",
     "pulseaudio",
-    "idle_inhibitor",
-    "power-profiles-daemon",
     "clock",
     "custom/notification"
   ],
@@ -65,17 +59,6 @@
     "tooltip-format-connected": "{device_alias} {status} {device_battery_percentage}%",
     "on-click": "uwsm app -- kitty --single-instance -e bluetui"
   },
-  "cpu": {
-    "format": "<span>  </span>{usage}%",
-    "tooltip": true,
-    "interval": 1,
-    "on-click": "plasma-systemmonitor"
-  },
-  "memory": {
-    "format": "<span>  </span>{}%",
-    "interval": 1,
-    "on-click": "plasma-systemmonitor"
-  },
   "custom/notification": {
     "tooltip": false,
     "format": "{icon}",
@@ -95,14 +78,6 @@
     "on-click": "swaync-client -t -sw",
     "on-click-right": "swaync-client -d -sw",
     "escape": true
-  },
-  "custom/weather": {
-    "format": "{}°",
-    "tooltip": true,
-    "interval": 3600,
-    "exec-if": "which wttrbar",
-    "exec": "wttrbar --ampm --fahrenheit --mph --nerd --date-format \"%a, %b %d, %Y\"",
-    "return-type": "json"
   },
   "mpris": {
     "format": "{player_icon}   {dynamic}",
@@ -130,33 +105,5 @@
     "exec": "~/.config/waybar/scripts/updates.sh",
     "on-click": "uwsm app -- kitty --single-instance -e sh -c 'yay -Syu; read -n1 -p \"Done. Press any key.\"'",
     "tooltip": true
-  },
-  "temperature": {
-    "thermal-zone": 0,
-    "critical-threshold": 85,
-    "format": "<span> </span>{temperatureC}°C",
-    "format-critical": "<span> </span>{temperatureC}°C",
-    "interval": 5,
-    "on-click": "plasma-systemmonitor"
-  },
-  "power-profiles-daemon": {
-    "format": "{icon}",
-    "tooltip-format": "Power profile: {profile}",
-    "tooltip": true,
-    "format-icons": {
-      "default": "",
-      "performance": "󰓅",
-      "balanced": "󰾅",
-      "power-saver": "󰌪"
-    }
-  },
-  "idle_inhibitor": {
-    "format": "{icon}",
-    "format-icons": {
-      "activated": "󰅶",
-      "deactivated": "󰾪"
-    },
-    "tooltip-format-activated": "Idle inhibited (caffeine on)",
-    "tooltip-format-deactivated": "Idle normal"
   }
 }

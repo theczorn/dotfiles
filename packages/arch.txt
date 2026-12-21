@@ -41,6 +41,7 @@ xdg-desktop-portal-hyprland
 waybar
 rofi
 swaync
+swayosd
 awww
 cliphist
 wl-clipboard
