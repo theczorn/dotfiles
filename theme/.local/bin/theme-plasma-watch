@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Plasma session: recolor the desktop from Plasma's wallpaper at login and
+# every time it changes (also the slideshow). Run by theme-plasma.service.
+# Hyprland does the same from hypr/scripts/wallpaper.sh.
+#
+# Polls, because Plasma signals nothing: its wallpaperChanged D-Bus signal fires
+# only for setWallpaper calls, and the slideshow keeps the current image in
+# memory until logout. wallpaper(0) reads that in-memory value.
+# Messages go to the journal: journalctl --user -u theme-plasma
+
+last=
+while :; do
+  # Screen 0's wallpaper settings, one "key: value" per line; Image is a file:// URL.
+  # Empty while plasmashell is not running.
+  url=$(qdbus6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.wallpaper 0 2>/dev/null |
+    sed -n 's|^Image: file://||p' | head -n 1)
+  url=$(printf '%b' "${url//\%/\\x}")  # undo URL escapes such as %20
+  if [ -n "$url" ] && [ "$url" != "$last" ]; then
+    last=$url
+    if [ -f "$url" ]; then
+      echo "wallpaper: $url"
+      "$HOME/.local/bin/theme-sync" "$url"
+    else
+      echo "wallpaper is not an image file: $url"
+    fi
+  fi
+  sleep 3
+done

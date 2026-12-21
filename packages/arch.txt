@@ -54,6 +54,9 @@ bluetui
 papirus-icon-theme
 adw-gtk-theme
 
+# Desktop colors from the wallpaper (theme-sync, both sessions)
+matugen
+
 # KDE pieces the Hyprland setup uses (already present with KDE Plasma)
 breeze
 dolphin

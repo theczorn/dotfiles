@@ -1,0 +1,12 @@
+# Volume and brightness bubble. Attached to the Hyprland session by bootstrap.sh
+# (not enabled: that would start it under Plasma too). It has no reload, so
+# theme-sync restarts it after a color change.
+[Unit]
+Description=SwayOSD volume and brightness pop-ups
+PartOf=graphical-session.target
+After=graphical-session.target
+Requisite=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/swayosd-server
+Restart=on-failure

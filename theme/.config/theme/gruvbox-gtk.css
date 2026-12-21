@@ -1,0 +1,26 @@
+/* libadwaita / adw-gtk3 named colors in Gruvbox. theme-sync recolors this into
+   ~/.config/gtk-{3,4}.0/wallpaper.css, which gtk.css imports. */
+@define-color accent_color #fe8019;
+@define-color accent_bg_color #d65d0e;
+@define-color accent_fg_color #fbf1c7;
+@define-color destructive_color #fb4934;
+@define-color destructive_bg_color #cc241d;
+@define-color destructive_fg_color #fbf1c7;
+@define-color success_color #b8bb26;
+@define-color warning_color #fabd2f;
+@define-color error_color #fb4934;
+@define-color window_bg_color #282828;
+@define-color window_fg_color #ebdbb2;
+@define-color view_bg_color #1d2021;
+@define-color view_fg_color #ebdbb2;
+@define-color headerbar_bg_color #3c3836;
+@define-color headerbar_fg_color #ebdbb2;
+@define-color headerbar_backdrop_color #282828;
+@define-color sidebar_bg_color #3c3836;
+@define-color sidebar_fg_color #ebdbb2;
+@define-color card_bg_color #3c3836;
+@define-color card_fg_color #ebdbb2;
+@define-color dialog_bg_color #3c3836;
+@define-color dialog_fg_color #ebdbb2;
+@define-color popover_bg_color #3c3836;
+@define-color popover_fg_color #ebdbb2;

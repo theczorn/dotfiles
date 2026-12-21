@@ -29,3 +29,6 @@ echo "$pick" > "$STATE"
 
 mkdir -p "$HOME/.config/backgrounds"
 ln -sf "$pick" "$HOME/.config/backgrounds/current"
+
+# Recolor the desktop from the new wallpaper.
+"$HOME/.local/bin/theme-sync" "$pick"

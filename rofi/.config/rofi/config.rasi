@@ -13,7 +13,7 @@ configuration {
 }
 
 @theme "/dev/null"
-@import "gruvbox.rasi"
+@import "colors.rasi"
 
 * {
   bg: @gruvbox-bg;

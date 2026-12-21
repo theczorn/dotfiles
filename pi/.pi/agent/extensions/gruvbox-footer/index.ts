@@ -4,7 +4,8 @@
  * Mirrors the Claude Code statusline (claude/.claude/statusline.sh):
  *
  *   Line 1: Gruvbox powerline segments, left→right, with left cap /
- *           arrows / right cap  (dir = blue, branch = darkaqua)
+ *           arrows / right cap  (dir = darkyellow, branch = darkaqua,
+ *           light text, as in the starship prompt)
  *   Line 2: colored FG on transparent background, left-aligned, in the
  *           statusline's order  model(orange) → effort(blue) →
  *           context%(green/yellow/orange) → token/cost stats(subtext)
@@ -20,7 +21,9 @@
  * so those glyphs render instead of boxes.
  */
 import { execFileSync } from "node:child_process";
-import { relative, resolve, sep } from "node:path";
+import { readFileSync, statSync } from "node:fs";
+import { homedir } from "node:os";
+import { join, relative, resolve, sep } from "node:path";
 import type { AssistantMessage } from "@earendil-works/pi-ai";
 import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
 import { truncateToWidth, visibleWidth } from "@earendil-works/pi-tui";
@@ -28,16 +31,35 @@ import { truncateToWidth, visibleWidth } from "@earendil-works/pi-tui";
 // ---------------------------------------------------------------------------
 // Gruvbox Dark palette (truecolor, same values as claude statusline.sh)
 // ---------------------------------------------------------------------------
-const C = {
-	bg: "#282828",
+const C: Record<string, string> = {
+	fg0: "#fbf1c7",
 	fg3: "#bdae93",
 	fg2: "#d5c4a1",
 	green: "#b8bb26",
 	yellow: "#fabd2f",
+	darkyellow: "#d79921",
 	blue: "#83a598",
 	orange: "#fe8019",
 	darkaqua: "#689d6a",
-} as const;
+};
+
+// Wallpaper colors from theme-sync's palette ("name=rrggbb" lines) replace the
+// values above; the file is read again whenever theme-sync rewrites it.
+const PALETTE = join(homedir(), ".cache", "theme", "palette");
+let paletteMtime = 0;
+function loadPalette(): void {
+	try {
+		const mtime = statSync(PALETTE).mtimeMs;
+		if (mtime === paletteMtime) return;
+		paletteMtime = mtime;
+		for (const line of readFileSync(PALETTE, "utf8").split("\n")) {
+			const [name, value] = line.split("=");
+			if (name in C && /^[0-9a-f]{6}$/i.test(value ?? "")) C[name] = `#${value}`;
+		}
+	} catch {
+		// no palette yet: keep Gruvbox
+	}
+}
 
 const BOLD = "\x1b[1m";
 const RESET = "\x1b[0m";
@@ -64,7 +86,7 @@ function fmtTokens(count: number): string {
 
 /** Colored text on a transparent background, full saturation truecolor. */
 function plain(color: string, content: string): string {
-	return `\x1b[38;2;${hex(color)}m${content}${RESET}`;
+	return `\x1b[38;2;${hex(color)}m${BOLD}${content}${RESET}`;
 }
 
 function hex(color: string): string {
@@ -108,6 +130,7 @@ export default function (pi: ExtensionAPI) {
 				invalidate() {},
 				dispose: unsub,
 				render(width: number): string[] {
+					loadPalette();
 					// --- Line 1: powerline segments (dir, branch) ---
 					const home = process.env.HOME || process.env.USERPROFILE;
 					let cwd = ctx.sessionManager.getCwd();
@@ -120,25 +143,23 @@ export default function (pi: ExtensionAPI) {
 
 					let line1 = "";
 					let lastFg: string | null = null;
-					// First segment gets a left cap; each following segment is preceded by
-					// a powerline arrow rendered in Gruvbox bg on the segment's
-					// colour, so it reads as a distinct separator (a blue arrow on the
-					// sapphire branch segment would be nearly invisible).
+					// Drawn like the statusline's append_segment: a left cap in the first
+					// segment's colour, then before each later segment an arrow in the
+					// previous segment's colour on the new segment's background.
 					const appendSeg = (bg: string, fg: string, content: string) => {
 						if (lastFg) {
-							line1 += `\x1b[38;2;${hex(C.bg)}m\x1b[48;2;${hex(bg)}m${SEP}`;
+							line1 += `\x1b[38;2;${hex(lastFg)}m\x1b[48;2;${hex(bg)}m${SEP}\x1b[38;2;${hex(C.fg0)}m${BOLD} ${content}`;
 						} else {
-							line1 += `\x1b[38;2;${hex(C.bg)}m${CAP_L}\x1b[48;2;${hex(bg)}m`;
+							line1 += `${RESET}\x1b[38;2;${hex(fg)}m${CAP_L}\x1b[48;2;${hex(bg)}m\x1b[38;2;${hex(C.fg0)}m${BOLD}${content}`;
 						}
-						line1 += `\x1b[38;2;${hex(C.bg)}m${BOLD}${content}`;
 						lastFg = fg;
 					};
-					appendSeg(C.blue, C.blue, ` ${ICON_DIR} ${cwd}`);
+					appendSeg(C.darkyellow, C.darkyellow, `${ICON_DIR} ${cwd}`);
 					// pi's footer provider watches .git; fall back to a cached
 					// query only if it doesn't have the branch yet.
 					const branch = footerData.getGitBranch() ?? gitBranch(cwd);
-					if (branch) appendSeg(C.darkaqua, C.darkaqua, ` ${ICON_BRANCH} ${branch}`);
-					line1 += lastFg ? `\x1b[38;2;${hex(lastFg)}m${CAP_R}${RESET}` : "";
+					if (branch) appendSeg(C.darkaqua, C.darkaqua, `${ICON_BRANCH} ${branch}`);
+					line1 += lastFg ? `${RESET}\x1b[38;2;${hex(lastFg)}m${CAP_R}${RESET}` : "";
 
 					const sessionName = ctx.sessionManager.getSessionName();
 					if (sessionName && lastFg) line1 += plain(C.fg3, `  • ${sessionName}`);

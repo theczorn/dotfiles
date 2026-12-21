@@ -37,6 +37,18 @@ themed Gruvbox Dark. macOS support is stubbed (Brewfile) and untested.
   - Hyprland Lua: `hypr/gruvbox.lua` returns bare hex strings.
   - Shell/TS status bars (`claude/.claude/statusline.sh`, pi footer) use truecolor
     escapes with the same values.
+- **Wallpaper colors:** `theme/.local/bin/theme-sync` recolors everything from the
+  wallpaper (Hyprland: `wallpaper.sh`; Plasma: `theme-plasma.service`). matugen writes
+  only `~/.cache/theme/palette` (`name=rrggbb`, the names above). Each app's colors
+  come from its Gruvbox file with every Gruvbox hex swapped for the palette value of
+  the same name, so the Gruvbox files stay the templates:
+  - Use only palette values (`theme/.config/theme/gruvbox.palette`) in a Gruvbox
+    file; any other hex never changes. The 26 values must stay distinct.
+  - The `colors.*`, `wallpaper.*` and `~/.cache/theme` outputs are generated next to
+    the stowed files; never add files with those names to the repo.
+  - A new app: add a `render` line to `theme-sync` and point the app at the output.
+  - VS Code is the exception: the Matugen extension reads its own matugen templates
+    (`theme/.config/theme/vscode-colors*`).
 - **Font:** JetBrainsMono Nerd Font everywhere.
 - **Hyprland uses the Lua config** (`hyprland.lua`, Hyprland ≥ 0.55). With it,
   `hyprctl dispatch` takes a Lua dispatcher, e.g.
@@ -94,11 +106,13 @@ model is still a placeholder.
 
 ```sh
 shellcheck -S warning bootstrap.sh llama/.local/bin/llama-pi-sync claude/.claude/*.sh \
-  hyprland/.config/hypr/scripts/*.sh waybar/.config/waybar/scripts/*.sh rofi/.config/rofi/scripts/*.sh
+  hyprland/.config/hypr/scripts/*.sh waybar/.config/waybar/scripts/*.sh rofi/.config/rofi/scripts/*.sh \
+  theme/.local/bin/*
 zsh -n zsh/.zshrc
 for f in hyprland/.config/hypr/*.lua; do luac -p "$f"; done
 jq empty waybar/.config/waybar/config.jsonc swaync/.config/swaync/config.json \
   "code/.config/Code - OSS/User/settings.json" pi/.pi/agent/themes/gruvbox-dark.json
-# Practice run into a throwaway home (stub sudo/chsh/systemctl/curl/code/pkgfile on PATH first):
+# Practice run into a throwaway home (stub sudo/chsh/systemctl/curl/code/pkgfile and
+# theme-sync's plasma-apply-colorscheme/kreadconfig6/kitten/hyprctl/ss on PATH first):
 HOME=/tmp/fakehome ./bootstrap.sh --arch --no-packages
 ```

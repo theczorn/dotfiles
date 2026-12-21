@@ -1,7 +1,8 @@
 # bat configuration (a `cat` with colors and line numbers).
-# gruvbox-dark is one of bat's built-in themes; list them with `bat --list-themes`.
+# "ansi" uses the terminal's 16 colors, so it follows kitty's colors, which
+# theme-sync takes from the wallpaper. List themes with `bat --list-themes`.
 
---theme="gruvbox-dark"
+--theme="ansi"
 --style="numbers,changes,header"
 --italic-text=always
 --paging=auto

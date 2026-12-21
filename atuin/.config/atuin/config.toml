@@ -16,7 +16,8 @@ show_preview = true
 exit_mode = "return-original"
 
 [theme]
-name = "gruvbox-dark"
+# "wallpaper" is gruvbox-dark recolored by theme-sync
+name = "wallpaper"
 
 [stats]
 common_subcommands = [

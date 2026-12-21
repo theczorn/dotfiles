@@ -2,5 +2,8 @@
 #   code --install-extension <publisher.name>
 # Find IDs at https://open-vsx.org
 
-# Gruvbox Dark Medium color theme
+# Gruvbox Dark Medium color theme (pick it to switch back from Matugen)
 jdinhlife.gruvbox
+
+# Matugen color theme: follows the wallpaper (files written by theme-sync)
+haikalllp.matugen-theme

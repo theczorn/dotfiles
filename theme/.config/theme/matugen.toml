@@ -1,0 +1,19 @@
+# matugen settings for theme-sync. matugen only writes the palette; theme-sync
+# builds every app's color file from it (see ~/.local/bin/theme-sync).
+[config]
+# Gruvbox orange as the main color when a wallpaper has no usable color (grayscale).
+fallback_color = "#fe8019"
+
+[templates.palette]
+input_path = "./palette.template"
+output_path = "~/.cache/theme/palette"
+
+# VS Code's "Matugen" theme (extension haikalllp.matugen-theme) watches these
+# two files. Templates copied from the extension's README (MIT).
+[templates.vscode-raw]
+input_path = "./vscode-colors"
+output_path = "~/.cache/matugen/vscode-colors"
+
+[templates.vscode-json]
+input_path = "./vscode-colors.json"
+output_path = "~/.cache/matugen/vscode-colors.json"

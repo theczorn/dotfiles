@@ -1,4 +1,4 @@
-@import "gruvbox.css";
+@import "colors.css";
 
 * {
   all: unset;
@@ -7,7 +7,7 @@
 }
 
 trough highlight {
-  background: @aqua;
+  background: @orange;
 }
 
 scale {
@@ -26,11 +26,11 @@ trough slider {
   border-radius: 12.6px;
   box-shadow: 0 0 2px rgba(0, 0, 0, 0.8);
   transition: all 0.2s ease;
-  background-color: @aqua;
+  background-color: @orange;
 }
 
 trough slider:hover {
-  box-shadow: 0 0 2px rgba(0, 0, 0, 0.8), 0 0 8px @aqua;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.8), 0 0 8px @orange;
 }
 
 trough {
@@ -39,7 +39,7 @@ trough {
 
 /* notifications */
 .notification-background {
-  border: 2px solid @aqua;
+  border: 2px solid @orange;
   border-radius: 16px;
   margin: 18px;
   background: @bg;
@@ -53,7 +53,7 @@ trough {
 }
 
 .notification-background .notification.critical {
-  box-shadow: inset 0 0 7px 0 #fb4934;
+  box-shadow: inset 0 0 7px 0 @red;
 }
 
 .notification .notification-content {
@@ -90,23 +90,23 @@ trough {
   padding: 2px;
   border-radius: 50%;
   color: @bg;
-  background-color: @aqua;
+  background-color: @orange;
 }
 
 .notification-background .close-button:hover,
 .notification-group .notification-group-close-button .close-button:hover {
-  background-color: alpha(@aqua, 0.8);
+  background-color: alpha(@orange, 0.8);
 }
 
 .notification-background .close-button:active,
 .notification-group .notification-group-close-button .close-button:active {
-  background-color: alpha(@aqua, 0.6);
+  background-color: alpha(@orange, 0.6);
 }
 
 .notification .notification-action {
   border-radius: 7px;
   color: @fg;
-  box-shadow: inset 0 0 0 1px @aqua;
+  box-shadow: inset 0 0 0 1px @orange;
   margin: 4px;
   padding: 8px;
   font-size: 0.2rem; /* controls the button size not text size*/
@@ -142,7 +142,7 @@ trough {
 
 /* control center */
 .control-center {
-  border: 2px solid @aqua;
+  border: 2px solid @orange;
   border-radius: 12.6px;
   background-color: @bghard;
   color: @fg;
@@ -151,7 +151,7 @@ trough {
 
 .control-center .notification-background {
   border-radius: 16px;
-  box-shadow: inset 0 0 0 1px @aqua;
+  box-shadow: inset 0 0 0 1px @orange;
   margin: 4px 10px;
   background-color: @bghard;
 }
@@ -173,18 +173,18 @@ trough {
 .control-center .widget-title button {
   border-radius: 7px;
   color: @bg;
-  background-color: @aqua;
+  background-color: @orange;
   box-shadow: none;
   padding: 8px;
   margin-right: 4px;
 }
 
 .control-center .widget-title button:hover {
-  background-color: alpha(@aqua, 0.8);
+  background-color: alpha(@orange, 0.8);
 }
 
 .control-center .widget-title button:active {
-  background-color: alpha(@aqua, 0.6);
+  background-color: alpha(@orange, 0.6);
 }
 
 .control-center .notification-group {
@@ -219,7 +219,7 @@ scrollbar trough {
 }
 
 .widget-dnd > switch:checked {
-  background: @aqua;
+  background: @orange;
 }
 
 .widget-dnd > switch slider {
@@ -351,7 +351,7 @@ scrollbar trough {
     background: @bg2;
 }
 .widget-buttons-grid > flowbox > flowboxchild > button.toggle:checked {
-    background: @aqua;
+    background: @orange;
     color: @bghard;
 }
 /* MPRIS card */

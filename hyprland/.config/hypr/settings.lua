@@ -1,4 +1,6 @@
-local c = require("gruvbox")
+-- colors.lua is written by theme-sync from the wallpaper; Gruvbox until then.
+local ok, c = pcall(require, "colors")
+if not ok then c = require("gruvbox") end
 
 -- Monitor: any connected screen, at its highest refresh rate, placed
 -- automatically, with scaling picked from the screen's pixel density.

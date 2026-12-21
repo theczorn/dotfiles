@@ -1,0 +1,10 @@
+# Recolors apps from the Plasma wallpaper. Attached to plasma-workspace.target by
+# bootstrap.sh (not enabled: that would start it under Hyprland too).
+[Unit]
+Description=Recolor apps from the Plasma wallpaper (theme-sync)
+PartOf=graphical-session.target
+After=plasma-plasmashell.service
+
+[Service]
+ExecStart=%h/.local/bin/theme-plasma-watch
+Restart=on-failure

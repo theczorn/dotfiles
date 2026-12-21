@@ -66,6 +66,9 @@ zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'ls --color $realpath'
 # Check for the starship_precmd function rather than an env var (which tmux inherits)
 if command -v starship &>/dev/null && ! typeset -f starship_precmd >/dev/null; then
   STARSHIP_CONFIG=${XDG_CONFIG_HOME}/starship.toml
+  # theme-sync's copy, recolored from the wallpaper (read again at every prompt)
+  [[ -r ~/.cache/theme/starship.toml ]] && STARSHIP_CONFIG=~/.cache/theme/starship.toml
+  export STARSHIP_CONFIG
   eval "$(starship init zsh)"
 fi
 
@@ -104,13 +107,14 @@ if [[ ! "$PATH" == *$HOME/.fzf/bin* ]]; then
   PATH="${PATH:+${PATH}:}$HOME/.fzf/bin"
 fi
 
-# fzf colors (Gruvbox Dark) — also used by the fzf-tab completion menu
-export FZF_DEFAULT_OPTS=" \
---color=bg+:#3c3836,bg:#282828,spinner:#8ec07c,hl:#83a598 \
---color=fg:#bdae93,header:#83a598,info:#fabd2f,pointer:#8ec07c \
---color=marker:#fe8019,fg+:#ebdbb2,prompt:#fabd2f,hl+:#83a598 \
---color=selected-bg:#504945 \
---multi"
+# fzf colors and options — also used by the fzf-tab completion menu. fzf reads
+# the file every time it starts, so theme-sync's wallpaper-colored copy reaches
+# shells that are already open. Gruvbox Dark until that copy exists.
+export FZF_DEFAULT_OPTS_FILE=~/.config/fzf/gruvbox.fzfrc
+[[ -r ~/.cache/theme/fzfrc ]] && FZF_DEFAULT_OPTS_FILE=~/.cache/theme/fzfrc
+
+# lazygit: theme-sync's copy of its config, recolored from the wallpaper
+[[ -r ~/.cache/theme/lazygit.yml ]] && export LG_CONFIG_FILE=~/.cache/theme/lazygit.yml
 
 # Only initialize fzf once (check if fzf widgets are already loaded)
 if command -v fzf &>/dev/null && ! bindkey | grep -q "fzf-file-widget"; then

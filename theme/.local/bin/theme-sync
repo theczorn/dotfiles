@@ -1,0 +1,99 @@
+#!/usr/bin/env bash
+# Recolor the desktop from a wallpaper (or back to Gruvbox).
+# Usage: theme-sync IMAGE     colors from IMAGE (matugen)
+#        theme-sync --gruvbox back to the static Gruvbox colors
+#        theme-sync           rebuild the app files from the current palette
+#
+# The palette (~/.cache/theme/palette, "name=rrggbb" lines with the shared color
+# names) is the single source. Each app's color file is a copy of its Gruvbox
+# file with every Gruvbox value swapped for the palette value of the same name.
+# Files are only rewritten, and apps only reloaded, when something changed.
+set -euo pipefail
+
+CONF="$HOME/.config/theme"
+CACHE="$HOME/.cache/theme"  # also set in matugen.toml
+PALETTE="$CACHE/palette"
+mkdir -p "$CACHE"
+
+# One run at a time (the wallpaper key can be pressed quickly).
+exec 9>"$CACHE/lock"
+flock 9
+
+case "${1:-}" in
+  --gruvbox) cp "$CONF/gruvbox.palette" "$PALETTE" ;;
+  "") [ -f "$PALETTE" ] || cp "$CONF/gruvbox.palette" "$PALETTE" ;;
+  *) matugen image "$1" -c "$CONF/matugen.toml" --mode dark --source-color-index 0 --quiet ;;
+esac
+
+# sed script: Gruvbox value -> %%name%% -> palette value. Two passes, so a new
+# value that happens to equal another Gruvbox value is not swapped again.
+# Bare hex, so "#rrggbb", "rgb(rrggbb)" and "rrggbbaa" all match.
+swap=""
+while IFS== read -r name hex; do swap+="s/$hex/%%$name%%/gI;"; done <"$CONF/gruvbox.palette"
+while IFS== read -r name hex; do swap+="s/%%$name%%/$hex/g;"; done <"$PALETTE"
+
+# Gruvbox file -> generated file [-> extra sed]. Missing sources are skipped.
+changed=()
+render() {
+  local src=$1 dst=$2 extra=${3:-}
+  [ -f "$src" ] || return 0
+  mkdir -p "$(dirname "$dst")"
+  sed "$swap$extra" "$src" >"$dst.tmp"
+  if cmp -s "$dst.tmp" "$dst"; then rm "$dst.tmp"; else mv "$dst.tmp" "$dst"; changed+=("$dst"); fi
+}
+C=$HOME/.config
+for app in waybar swaync swayosd; do render "$C/$app/gruvbox.css" "$C/$app/colors.css"; done
+render "$C/rofi/gruvbox.rasi" "$C/rofi/colors.rasi"
+render "$C/hypr/gruvbox.conf" "$C/hypr/colors.conf"
+render "$C/hypr/gruvbox.lua" "$C/hypr/colors.lua"
+render "$C/kitty/gruvbox-dark.conf" "$C/kitty/colors.conf"
+render "$C/starship.toml" "$CACHE/starship.toml"
+render "$C/fzf/gruvbox.fzfrc" "$CACHE/fzfrc"
+render "$C/lazygit/config.yml" "$CACHE/lazygit.yml"
+render "$C/atuin/themes/gruvbox-dark.toml" "$C/atuin/themes/wallpaper.toml" 's/"gruvbox-dark"/"wallpaper"/'
+render "$HOME/.pi/agent/themes/gruvbox-dark.json" "$HOME/.pi/agent/themes/wallpaper.json" 's/"gruvbox-dark"/"wallpaper"/'
+render "$CONF/gruvbox.colors" "$CACHE/kde.colors"
+# GTK: libadwaita/adw-gtk3 colors, imported from gtk.css. KDE rewrites gtk.css when
+# its own GTK settings change, so the import line is added back on every run.
+for v in 3.0 4.0; do
+  render "$CONF/gruvbox-gtk.css" "$C/gtk-$v/wallpaper.css"
+  css=$C/gtk-$v/gtk.css
+  if ! grep -qs "wallpaper.css" "$css"; then
+    [ -s "$css" ] && [ -n "$(tail -c 1 "$css")" ] && echo >>"$css"  # KDE omits the last newline
+    echo "@import 'wallpaper.css';" >>"$css"
+  fi
+done
+
+[ "${#changed[@]}" -eq 0 ] && exit 0
+
+# Reload what is running; each step is a no-op when its app is not.
+reloaded() { [[ " ${changed[*]} " == *"$1"* ]]; }
+if reloaded /waybar/ || reloaded /swaync/ || reloaded /swayosd/; then
+  for unit in waybar swaync swayosd; do
+    systemctl --user try-reload-or-restart "$unit.service" 2>/dev/null || true
+  done
+fi
+if reloaded /hypr/colors.lua && [ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]; then
+  hyprctl reload >/dev/null 2>&1 || true
+fi
+# KDE (Qt apps in both sessions; GTK apps in Plasma, through KDE's GTK colors).
+# plasma-apply-colorscheme skips a scheme that is already active, so the scheme
+# alternates between two names and the unused one is removed.
+if reloaded /kde.colors && command -v plasma-apply-colorscheme >/dev/null; then
+  dir=$HOME/.local/share/color-schemes
+  name=Wallpaper old=WallpaperAlt
+  if [ "$(kreadconfig6 --file kdeglobals --group General --key ColorScheme 2>/dev/null)" = Wallpaper ]; then
+    name=WallpaperAlt old=Wallpaper
+  fi
+  mkdir -p "$dir"
+  sed "s/^ColorScheme=.*/ColorScheme=$name/; s/^Name=.*/Name=$name/" "$CACHE/kde.colors" >"$dir/$name.colors"
+  plasma-apply-colorscheme "$name" >/dev/null 2>&1 || true
+  rm -f "$dir/$old.colors"
+fi
+if reloaded /kitty/; then
+  # Every kitty process listens on its own socket (kitty.conf: listen_on).
+  for sock in $(ss -xlH 2>/dev/null | grep -o '@kitty-[0-9]*' | sort -u); do
+    kitten @ --to "unix:$sock" set-colors --all --configured "$C/kitty/colors.conf" 2>/dev/null || true
+  done
+fi
+exit 0

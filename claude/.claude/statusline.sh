@@ -61,6 +61,17 @@ FG_DARKPURPLE='\033[38;2;177;98;134m'
 FG_DARKAQUA='\033[38;2;104;157;106m'
 FG_DARKORANGE='\033[38;2;214;93;14m'
 
+# Wallpaper colors from theme-sync's palette ("name=rrggbb"), when it exists,
+# replace the Gruvbox values above (red -> BG_RED / FG_RED, and so on).
+PALETTE="$HOME/.cache/theme/palette"
+if [ -r "$PALETTE" ]; then
+  while read -r name hex; do
+    rgb="$((16#${hex:0:2}));$((16#${hex:2:2}));$((16#${hex:4:2}))"
+    printf -v "BG_$name" '\\033[48;2;%sm' "$rgb"
+    printf -v "FG_$name" '\\033[38;2;%sm' "$rgb"
+  done < <(awk -F= '/^[a-z0-9]+=[0-9a-fA-F]{6}$/ { print toupper($1), $2 }' "$PALETTE")
+fi
+
 BOLD='\033[1m'
 RESET='\033[0m'
 
@@ -120,9 +131,9 @@ LAST_FG=""
 append_segment() {
   local bg="$1" fg="$2" content="$3"
   if [ -z "$LAST_FG" ]; then
-    LINE1="${RESET}${fg}${CAP_L}${bg}${FG_BG}${BOLD}${content}"
+    LINE1="${RESET}${fg}${CAP_L}${bg}${FG_FG0}${BOLD}${content}"
   else
-    LINE1="${LINE1}${LAST_FG}${bg}${SEP}${FG_BG}${BOLD} ${content}"
+    LINE1="${LINE1}${LAST_FG}${bg}${SEP}${FG_FG0}${BOLD} ${content}"
   fi
   LAST_FG="$fg"
 }
@@ -136,11 +147,12 @@ append_plain() {
   LINE2="${LINE2}${RESET}${fg}${BOLD}${content}${RESET}"
 }
 
-[ -n "$DIR_NAME"   ] && append_segment "$BG_BLUE"     "$FG_BLUE"     "${ICON_DIR} ${DIR_NAME}"
+# Segment colors and light text as in the starship prompt (starship.toml)
+[ -n "$DIR_NAME"   ] && append_segment "$BG_DARKYELLOW" "$FG_DARKYELLOW" "${ICON_DIR} ${DIR_NAME}"
 [ -n "$GIT_BRANCH" ] && append_segment "$BG_DARKAQUA" "$FG_DARKAQUA" "${ICON_BRANCH} ${GIT_BRANCH}"
 
 if [ "${ADDED:-0}" -gt 0 ] 2>/dev/null || [ "${REMOVED:-0}" -gt 0 ] 2>/dev/null; then
-  append_segment "$BG_GREEN" "$FG_GREEN" "${ICON_DIFF} +${ADDED:-0} -${REMOVED:-0}"
+  append_segment "$BG_BG1" "$FG_BG1" "${ICON_DIFF} +${ADDED:-0} -${REMOVED:-0}"
 fi
 
 [ -n "$MODEL"  ] && append_plain "$FG_ORANGE"    "${ICON_MODEL} ${MODEL}"

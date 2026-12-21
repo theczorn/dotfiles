@@ -33,7 +33,7 @@ cd "$REPO_DIR"
 # Stow packages: one folder each in this repo.
 COMMON=(zsh starship atuin bat git lazygit kitty nano claude)
 MACOS_ONLY=()
-LINUX_ONLY=(code pi llama yay hyprland waybar rofi swaync swayosd)
+LINUX_ONLY=(code pi llama yay hyprland waybar rofi swaync swayosd theme)
  
 BACKUP_DIR="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
  
@@ -491,7 +491,7 @@ post_stow() {
     chmod +x "$REPO_DIR"/zsh/.scripts/*.sh "$REPO_DIR"/claude/.claude/*.sh \
         "$REPO_DIR"/claude/.claude/hook-scripts/*.sh "$REPO_DIR"/llama/.local/bin/* \
         "$REPO_DIR"/hyprland/.config/hypr/scripts/*.sh "$REPO_DIR"/waybar/.config/waybar/scripts/*.sh \
-        "$REPO_DIR"/rofi/.config/rofi/scripts/*.sh 2>/dev/null || true
+        "$REPO_DIR"/rofi/.config/rofi/scripts/*.sh "$REPO_DIR"/theme/.local/bin/* 2>/dev/null || true
  
     set_default_shell
     setup_git_delta
@@ -517,6 +517,7 @@ post_stow() {
         setup_llama
         setup_code_extensions
         setup_wallpapers
+        setup_theme
         setup_linux_services
     fi
     return 0
@@ -541,6 +542,8 @@ setup_claude_code() {
     [[ -f "$cs" ]] || echo '{}' > "$cs"
     jq '
       .statusLine //= {"type": "command", "command": "~/.claude/statusline.sh"}
+      # re-run on a timer too, so wallpaper colors show without a new message
+      | .statusLine.refreshInterval //= 5
       | .hooks.Notification //= [{"hooks": [{"type": "command", "command": "~/.claude/hook-scripts/notification.sh"}]}]
     ' "$cs" > "$cs.tmp" && mv "$cs.tmp" "$cs"
     print_success "Claude Code status line and notifications set."
@@ -551,8 +554,9 @@ setup_pi() {
     local ps="$HOME/.pi/agent/settings.json"
     mkdir -p "$HOME/.pi/agent"
     [[ -f "$ps" ]] || echo '{}' > "$ps"
-    jq '.theme = "gruvbox-dark" | .hideThinkingBlock = true' "$ps" > "$ps.tmp" && mv "$ps.tmp" "$ps"
-    print_success "pi theme set to Gruvbox, thinking text hidden (Ctrl+T shows it)."
+    # "wallpaper" is gruvbox-dark recolored by theme-sync
+    jq '.theme = "wallpaper" | .hideThinkingBlock = true' "$ps" > "$ps.tmp" && mv "$ps.tmp" "$ps"
+    print_success "pi theme set to follow the wallpaper, thinking text hidden (Ctrl+T shows it)."
     return 0
 }
  
@@ -591,6 +595,13 @@ setup_wallpapers() {
     return 0
 }
  
+setup_theme() {
+    # Writes every app's color file from the current palette (Gruvbox until the
+    # first wallpaper change). Rewrites nothing when the files are already current.
+    "$HOME/.local/bin/theme-sync" && print_success "Theme color files are up to date."
+    return 0
+}
+
 setup_linux_services() {
     # command-not-found needs pkgfile's database
     if command_exists pkgfile; then
@@ -610,9 +621,13 @@ setup_linux_services() {
         # pop-up run as services of the uwsm Hyprland session only. Their own
         # "enable" would hook them to graphical-session.target, which Plasma
         # starts too, so they would also appear in KDE.
+        systemctl --user daemon-reload 2>/dev/null || true
         systemctl --user add-wants wayland-session-xdg-autostart@hyprland.desktop.target \
-            waybar.service swaync.service hypridle.service hyprpolkitagent.service \
+            waybar.service swaync.service swayosd.service hypridle.service hyprpolkitagent.service \
             >/dev/null 2>&1 && print_success "Hyprland session services attached (uwsm)."
+        # Plasma's wallpaper (including its slideshow) recolors the apps too.
+        systemctl --user add-wants plasma-workspace.target theme-plasma.service \
+            >/dev/null 2>&1 && print_success "Plasma wallpaper colors attached."
     fi
     return 0
 }
