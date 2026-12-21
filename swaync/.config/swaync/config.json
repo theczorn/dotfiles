@@ -111,7 +111,7 @@
         {
           "label": "󰐥",
           "type": "command",
-          "command": "hyprshutdown"
+          "command": "sh -c 'swaync-client -cp; ~/.config/hypr/scripts/powermenu.sh'"
         }
       ]
     }

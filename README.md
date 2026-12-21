@@ -85,6 +85,7 @@ The shortcut and the file in this repo are the same file: edit either one.
 | `rofi` | app launcher, window list, clipboard | `~/.config/rofi/` |
 | `swaync` | notifications | `~/.config/swaync/` |
 | `swayosd` | volume bubble | `~/.config/swayosd/` |
+| `wlogout` | power menu (Super+M) | `~/.config/wlogout/` |
 
 
 Other folders (not linked):
@@ -131,7 +132,7 @@ shortcuts are refreshed.
 | Super+Shift+W | next wallpaper |
 | Print / Ctrl+Print / Ctrl+Shift+Print | screenshot: screen / window / drag an area |
 | Super+L | lock the screen |
-| Super+M | log out (asks apps to close properly first) |
+| Super+M | power menu: log out / reboot / shut down (apps get asked to close first) |
 
 Your mouse is set left-handed (buttons swapped).
 Idle: locks after 5 min, screen off at 5½. It never sleeps on its own.

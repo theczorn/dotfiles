@@ -68,9 +68,11 @@ hl.bind(super_shift .. " + V", hl.dsp.exec_cmd("~/.config/rofi/scripts/clipboard
 -- Next wallpaper
 hl.bind(super_shift .. " + W", hl.dsp.exec_cmd("~/.config/hypr/scripts/wallpaper.sh next"))
 
--- Session: lock, and log out gracefully (hyprshutdown asks apps to close first).
+-- Session: lock, and the power menu (wlogout: log out / reboot / shut down,
+-- each through hyprshutdown, which asks apps to close first).
 -- This machine's login screen is greetd (Noctalia greeter), not SDDM, so
 -- hyprshutdown's NVIDIA + SDDM workaround (--vt) isn't used. If logging out
--- ever leaves a black screen, try "hyprshutdown --vt 1" (greetd's usual console).
+-- ever leaves a black screen, use "hyprshutdown --vt 1" (greetd's usual
+-- console) in wlogout's layout file.
 hl.bind(main_mod .. " + L", hl.dsp.exec_cmd("hyprlock"))
-hl.bind(main_mod .. " + M", hl.dsp.exec_cmd("hyprshutdown"))
+hl.bind(main_mod .. " + M", hl.dsp.exec_cmd("~/.config/hypr/scripts/powermenu.sh"))

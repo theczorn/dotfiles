@@ -42,6 +42,7 @@ waybar
 rofi
 swaync
 swayosd
+wlogout
 awww
 cliphist
 wl-clipboard
