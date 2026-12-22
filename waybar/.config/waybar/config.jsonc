@@ -1,7 +1,7 @@
 {
   "position": "top",
   "height": 42,
-  "spacing": 6,
+  "spacing": 0,
   "modules-left": [
     "group/apps",
     "custom/vorta",
@@ -11,7 +11,8 @@
     "hyprland/workspaces"
   ],
   "modules-right": [
-    "group/audio",
+    "group/speaker",
+    "group/mic",
     "group/connections",
     "clock",
     "group/tray-group"
@@ -33,7 +34,7 @@
       "custom/discord"
     ]
   },
-  "group/audio": {
+  "group/speaker": {
     "orientation": "horizontal",
     "drawer": {
       "transition-duration": 650,
@@ -42,6 +43,17 @@
     "modules": [
       "pulseaudio",
       "pulseaudio/slider"
+    ]
+  },
+  "group/mic": {
+    "orientation": "horizontal",
+    "drawer": {
+      "transition-duration": 650,
+      "transition-left-to-right": false
+    },
+    "modules": [
+      "pulseaudio#microphone",
+      "pulseaudio/slider#mic"
     ]
   },
   "group/connections": {
@@ -167,6 +179,22 @@
     "min": 0,
     "max": 100,
     "orientation": "horizontal"
+  },
+  "pulseaudio#microphone": {
+    "format": "{format_source}",
+    "format-source": "󰍬",
+    "format-source-muted": "󰍭",
+    "tooltip-format": "Microphone: {source_volume}%",
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
+    "on-click-right": "uwsm app -- pavucontrol -t 4",
+    "on-scroll-up": "wpctl set-volume -l 1 @DEFAULT_AUDIO_SOURCE@ 5%+",
+    "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 5%-"
+  },
+  "pulseaudio/slider#mic": {
+    "min": 0,
+    "max": 100,
+    "orientation": "horizontal",
+    "target": "source"
   },
   "network": {
     "format-wifi": "{icon}",

@@ -9,7 +9,9 @@
     border: none;
     border-radius: 0;
     box-shadow: none;
-    font-family: "JetBrainsMono Nerd Font";
+    /* Propo: each icon is as wide as it draws, so icons center in their pills
+       (the regular Nerd Font draws them 1.5-3.5px right). Text is unchanged. */
+    font-family: "JetBrainsMono Nerd Font Propo";
     font-size: 16px;
     font-weight: bold;
 }
@@ -34,11 +36,13 @@ tooltip label {
 #custom-vorta,
 #mpris,
 #workspaces,
-#audio,
+#speaker,
+#mic,
 #connections,
 #clock,
 #tray-group {
-    margin: 4px 5px;
+    /* bar spacing is 0, so these margins alone space the pills (8 + 8) */
+    margin: 4px 8px;
     background-color: alpha(@bghard, 0.9);
     border-radius: 20px;
     color: @fg;
@@ -50,9 +54,22 @@ tooltip label {
     padding: 6px 16px;
 }
 
-#audio,
+#speaker,
+#mic,
 #connections {
     padding: 6px;
+}
+
+/* Speaker and mic are two drawers (waybar won't open a drawer nested in a
+   group), drawn as one pill: square inner corners, no margin between. */
+#speaker {
+    margin-right: 0;
+    border-radius: 20px 0 0 20px;
+}
+
+#mic {
+    margin-left: 0;
+    border-radius: 0 20px 20px 0;
 }
 
 /* Icons one size up from the 16px text (18px, like 18x18 theme icons).
@@ -76,7 +93,7 @@ tooltip label {
 /* ---- app drawer ---- */
 #custom-distro {
     color: @orange;
-    padding: 6px 15px 6px 12px;
+    padding: 6px 13px;
 }
 
 #custom-kitty,
@@ -90,7 +107,7 @@ tooltip label {
 }
 
 #custom-discord {
-    padding-right: 15px;
+    padding-right: 13px;
 }
 
 #custom-kitty    { color: @green; }
@@ -124,12 +141,6 @@ tooltip label {
 /* ---- workspaces ---- */
 #workspaces {
     padding: 6px;
-}
-
-/* Propo: icon advance = glyph width, so icons don't spill right of center.
-   On the label itself: the * rule above would override an inherited font. */
-#workspaces button label {
-    font-family: "JetBrainsMono Nerd Font Propo";
 }
 
 #workspaces button {
@@ -173,10 +184,20 @@ tooltip label {
 /* ---- audio drawer ---- */
 #pulseaudio {
     color: @aqua;
-    margin: 0 12px 0 8px;
+    margin: 0 10px;
 }
 
 #pulseaudio.muted {
+    color: @gray;
+}
+
+/* The mic module also gets .muted when the speaker is muted: only
+   .source-muted should gray it. */
+#pulseaudio.microphone.muted {
+    color: @aqua;
+}
+
+#pulseaudio.microphone.source-muted {
     color: @gray;
 }
 
@@ -207,9 +228,12 @@ tooltip label {
 }
 
 /* ---- connections ---- */
+/* Same size as speaker + mic: 16px from each pill end to the icon
+   (6 pill padding + 10). The Wi-Fi glyph is 5px wider than the speaker,
+   so the gap between the icons is 5px smaller (27 instead of 32). */
 #network {
     color: @yellow;
-    padding: 0 8px 0 4px;
+    padding: 0 13px 0 10px;
 }
 
 #network.disconnected,
@@ -219,7 +243,7 @@ tooltip label {
 
 #bluetooth {
     color: @blue;
-    padding: 0 4px 0 8px;
+    padding: 0 10px 0 14px;
 }
 
 #bluetooth.off,
@@ -255,11 +279,20 @@ menu separator {
 /* ---- notifications + tray drawer ---- */
 #custom-notification {
     color: @aqua;
-    padding: 6px 14px 6px 12px;
+    padding: 6px 13px;
+}
+
+/* The unread dot glyph has 4px of empty space on its right, which puts the
+   bell + dot 2px left of center: move 2px of padding to the left. */
+#custom-notification.notification,
+#custom-notification.dnd-notification,
+#custom-notification.inhibited-notification,
+#custom-notification.dnd-inhibited-notification {
+    padding: 6px 11px 6px 15px;
 }
 
 #tray {
-    padding: 6px 12px 6px 4px;
+    padding: 6px 12px 6px 16px;
 }
 
 #tray > .passive,
