@@ -1,7 +1,6 @@
 @import "gruvbox.css"; 
 
 window#osd {
-  margin-bottom: 600px;
   border-radius: 999px;
   border: 2px solid @darkaqua;
   background: alpha(@bg, 0.9);
