@@ -234,6 +234,11 @@ scrollbar trough {
   color: @fg;
 }
 
+/* No blurred album art behind the player: the card's own background shows. */
+.mpris-background {
+  opacity: 0;
+}
+
 .mpris-overlay {
   background-color: @bg1;
   opacity: 0.9;
@@ -241,7 +246,7 @@ scrollbar trough {
 }
 
 .widget-mpris-album-art {
-  -gtk-icon-size: 100px;
+  -gtk-icon-size: 160px;
   border-radius: 12.6px;
   margin: 0 10px;
 }

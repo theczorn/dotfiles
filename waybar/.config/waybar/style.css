@@ -72,7 +72,7 @@ tooltip label {
     border-radius: 0 20px 20px 0;
 }
 
-/* Icons one size up from the 16px text (18px, like 18x18 theme icons).
+/* Icons two sizes up from the 16px text (22px, like 22x22 theme icons).
    Clock, media and Vorta enlarge only their icon, via <span> in the format. */
 #custom-distro,
 #custom-kitty,
@@ -87,7 +87,7 @@ tooltip label {
 #network,
 #bluetooth,
 #custom-notification {
-    font-size: 18px;
+    font-size: 22px;
 }
 
 /* ---- app drawer ---- */
