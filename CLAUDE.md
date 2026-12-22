@@ -29,7 +29,7 @@ themed Gruvbox Dark. macOS support is stubbed (Brewfile) and untested.
 - **Colors:** Gruvbox Dark, bright accents, orange as the main accent. The
   palette names are the same everywhere: `bghard bg bg1 bg2 bg3 bg4 gray fg4 fg3
   fg2 fg fg0 red green yellow blue purple aqua orange` plus `dark*` variants.
-  - GTK CSS (waybar, swaync, swayosd): `gruvbox.css` defines `@define-color <name>`.
+  - GTK CSS (waybar, swaync, swayosd, wlogout): `gruvbox.css` defines `@define-color <name>`.
   - rofi: `gruvbox.rasi` defines `gruvbox-<name>`. The prefix is required:
     `config.rasi` has local variables called `bg`/`fg`, and `bg: @bg;` would be
     a self-reference.

@@ -1,30 +1,207 @@
 {
   "position": "top",
+  "height": 42,
+  "spacing": 0,
   "modules-left": [
-    "hyprland/workspaces",
+    "group/apps",
+    "custom/vorta",
     "mpris"
   ],
   "modules-center": [
-    "hyprland/window"
+    "hyprland/workspaces"
   ],
   "modules-right": [
-    "custom/updates",
-    "network",
-    "bluetooth",
-    "pulseaudio",
+    "group/speaker",
+    "group/mic",
+    "group/connections",
     "clock",
-    "custom/notification"
+    "group/tray-group"
   ],
-  "clock": {
-    "format": "<span>  </span>{:%a %d    %I:%M %p}",
-    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+  "group/apps": {
+    "orientation": "horizontal",
+    "drawer": {
+      "transition-duration": 650,
+      "transition-left-to-right": true
+    },
+    "modules": [
+      "custom/distro",
+      "custom/kitty",
+      "custom/code",
+      "custom/files",
+      "custom/firefox",
+      "custom/steam",
+      "custom/epic",
+      "custom/discord"
+    ]
+  },
+  "group/speaker": {
+    "orientation": "horizontal",
+    "drawer": {
+      "transition-duration": 650,
+      "transition-left-to-right": false
+    },
+    "modules": [
+      "pulseaudio",
+      "pulseaudio/slider"
+    ]
+  },
+  "group/mic": {
+    "orientation": "horizontal",
+    "drawer": {
+      "transition-duration": 650,
+      "transition-left-to-right": false
+    },
+    "modules": [
+      "pulseaudio#microphone",
+      "pulseaudio/slider#mic"
+    ]
+  },
+  "group/connections": {
+    "orientation": "horizontal",
+    "modules": [
+      "network",
+      "bluetooth"
+    ]
+  },
+  "group/tray-group": {
+    "orientation": "horizontal",
+    "drawer": {
+      "transition-duration": 500,
+      "transition-left-to-right": false
+    },
+    "modules": [
+      "custom/notification",
+      "tray"
+    ]
+  },
+  "custom/distro": {
+    "format": "",
+    "tooltip": false
+  },
+  "custom/kitty": {
+    "format": "󰆍",
+    "on-click": "uwsm app -- kitty.desktop",
+    "tooltip-format": "Kitty"
+  },
+  "custom/code": {
+    "format": "󰨞",
+    "on-click": "uwsm app -- code-oss.desktop",
+    "tooltip-format": "Code"
+  },
+  "custom/files": {
+    "format": "",
+    "on-click": "uwsm app -- org.kde.dolphin.desktop",
+    "tooltip-format": "Dolphin"
+  },
+  "custom/firefox": {
+    "format": "",
+    "on-click": "uwsm app -- firefox.desktop",
+    "tooltip-format": "Firefox"
+  },
+  "custom/steam": {
+    "format": "󰓓",
+    "on-click": "uwsm app -- steam.desktop",
+    "tooltip-format": "Steam"
+  },
+  "custom/epic": {
+    "format": "󰊗",
+    "on-click": "uwsm app -- epic-games-launcher.desktop",
+    "tooltip-format": "Epic Games Launcher"
+  },
+  "custom/discord": {
+    "format": "󰙯",
+    "on-click": "uwsm app -- discord.desktop",
+    "tooltip-format": "Discord"
+  },
+  "custom/vorta": {
+    "format": "{}",
+    "return-type": "json",
+    "interval": 5,
+    "exec": "~/.config/waybar/scripts/vorta.sh",
+    "on-click": "uwsm app -- com.borgbase.Vorta.desktop"
+  },
+  "mpris": {
+    "format": "<span size='13.5pt'>{player_icon}</span>   {dynamic}",
+    "format-paused": "<span size='13.5pt'>{status_icon}</span>  {dynamic}",
+    "dynamic-order": [
+      "title",
+      "artist"
+    ],
+    "title-len": 25,
+    "dynamic-len": 45,
+    "player-icons": {
+      "default": "󰐊",
+      "spotify": "",
+      "firefox": "󰈹",
+      "chromium": "󰀵"
+    },
+    "status-icons": {
+      "paused": "󰏤"
+    }
+  },
+  "hyprland/workspaces": {
+    "format": "{icon}{windows}",
+    "on-click": "activate",
+    "show-special": true,
+    "window-rewrite-default": "󰖯",
+    "window-rewrite": {
+      "kitty": "󰆍",
+      "class<.*code.*>": "󰨞",
+      "class<.*dolphin.*>": "",
+      "firefox": "",
+      "class<.*[Ss]team.*>": "󰓓",
+      "class<.*[Ee]pic.*>": "󰊗",
+      "class<.*[Dd]iscord.*>": "󰙯",
+      "class<.*[Vv]orta.*>": "󰁯",
+      "class<.*[Mm]usic[Bb]ee.*>": "󰝚",
+      "pavucontrol": "󱕂"
+    },
+    "format-icons": {
+      "default": "",
+      "empty": ""
+    }
+  },
+  "pulseaudio": {
+    "format": "{icon}",
+    "format-muted": "󰝟",
+    "format-icons": {
+      "headphone": "󰋋",
+      "headset": "󰋋",
+      "default": [
+        { "icon": "󰝟", "max": 0 },
+        { "icon": "󰖀", "max": 50 },
+        { "icon": "󰕾", "max": 100 }
+      ]
+    },
+    "tooltip-format": "Volume: {volume}%",
+    "on-click": "uwsm app -- pavucontrol"
+  },
+  "pulseaudio/slider": {
+    "min": 0,
+    "max": 100,
+    "orientation": "horizontal"
+  },
+  "pulseaudio#microphone": {
+    "format": "{format_source}",
+    "format-source": "󰍬",
+    "format-source-muted": "󰍭",
+    "tooltip-format": "Microphone: {source_volume}%",
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
+    "on-click-right": "uwsm app -- pavucontrol -t 4",
+    "on-scroll-up": "wpctl set-volume -l 1 @DEFAULT_AUDIO_SOURCE@ 5%+",
+    "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 5%-"
+  },
+  "pulseaudio/slider#mic": {
+    "min": 0,
+    "max": 100,
+    "orientation": "horizontal",
+    "target": "source"
   },
   "network": {
-    "format-wifi": "<span>{icon} </span>",
-    "format-ethernet": "<span>󰈀 </span>",
-    "format-linked": "<span>󰤫 </span>",
-    "format-disconnected": "<span>󰤮 </span>",
-    "tooltip-format-wifi": "{essid}\n{ifname}\nSignal Strength: {signalStrength}%\nIP: {ipaddr}",
+    "format-wifi": "{icon}",
+    "format-ethernet": "󰈀",
+    "format-linked": "󰤫",
+    "format-disconnected": "󰤮",
     "format-icons": [
       "󰤯",
       "󰤟",
@@ -32,32 +209,32 @@
       "󰤥",
       "󰤨"
     ],
-    "on-click": "uwsm app -- kitty --single-instance -e nmtui"
-  },
-  "pulseaudio": {
-    "format": "{icon}",
-    "format-muted": "",
-    "format-icons": {
-      "default": [
-        "",
-        "",
-        " "
-      ]
-    },
-    "tooltip-format": "Volume: {volume}%",
-    "on-click": "uwsm app -- pavucontrol"
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)\nIP: {ipaddr}",
+    "tooltip-format-ethernet": "{ifname}\nIP: {ipaddr}",
+    "tooltip-format-disconnected": "No connection",
+    "on-click": "uwsm app -- systemsettings kcm_networkmanagement"
   },
   "bluetooth": {
-    "format": "<span size='13000'>󰂯</span>",
-    "format-connected": "<span size='13000'>󰂱</span>",
-    "format-connected-battery": "<span size='13000'>󰂱</span>",
-    "format-on": "<span size='13000'>󰂯</span>",
-    "format-off": "<span size='13000'>󰂲</span>",
-    "format-disabled": "",
-    "tooltip": true,
+    "format": "󰂯",
+    "format-connected": "󰂱",
+    "format-off": "󰂲",
+    "format-disabled": "󰂲",
     "tooltip-format": "{status}",
-    "tooltip-format-connected": "{device_alias} {status} {device_battery_percentage}%",
-    "on-click": "uwsm app -- kitty --single-instance -e bluetui"
+    "tooltip-format-connected": "{num_connections} connected:\n{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}",
+    "tooltip-format-enumerate-connected-battery": "{device_alias} ({device_battery_percentage}%)",
+    "on-click": "uwsm app -- systemsettings kcm_bluetooth",
+    "menu": "on-click-right",
+    "menu-file": "~/.config/waybar/bluetooth_menu.xml",
+    "menu-actions": {
+      "toggle": "rfkill toggle bluetooth",
+      "pair": "uwsm app -- bluedevil-wizard",
+      "sendfile": "uwsm app -- bluedevil-sendfile"
+    }
+  },
+  "clock": {
+    "format": "<span size='13.5pt'>  </span>{:%a %d    %I:%M %p}",
+    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
   },
   "custom/notification": {
     "tooltip": false,
@@ -79,31 +256,9 @@
     "on-click-right": "swaync-client -d -sw",
     "escape": true
   },
-  "mpris": {
-    "format": "{player_icon}   {dynamic}",
-    "format-paused": "{status_icon}  {dynamic}",
-    "dynamic-order": [
-      "title",
-      "artist"
-    ],
-    "title-len": 25,
-    "dynamic-len": 45,
-    "player-icons": {
-      "default": "󰐊",
-      "spotify": "",
-      "firefox": "󰈹",
-      "chromium": "󰀵"
-    },
-    "status-icons": {
-      "paused": "󰏤"
-    }
-  },
-  "custom/updates": {
-    "format": "{}",
-    "return-type": "json",
-    "interval": 1800,
-    "exec": "~/.config/waybar/scripts/updates.sh",
-    "on-click": "uwsm app -- kitty --single-instance -e sh -c 'yay -Syu; read -n1 -p \"Done. Press any key.\"'",
-    "tooltip": true
+  "tray": {
+    "icon-size": 18,
+    "spacing": 10,
+    "show-passive-items": true
   }
 }

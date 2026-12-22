@@ -1,0 +1,46 @@
+/* Power menu after haikal-hakim/athena (MIT): one row of tiles over a dimmed
+   screen. Icons are athena's, recolored. Colors from gruvbox.css. */
+@import url("gruvbox.css");
+
+* {
+    background-image: none;
+    box-shadow: none;
+    font-family: "JetBrainsMono Nerd Font";
+}
+
+window {
+    background-color: alpha(@bghard, 0.85);
+}
+
+button {
+    border: none;
+    outline: none;
+    margin: 4px;
+    color: @bghard;
+    font-size: 18px;
+    font-weight: bold;
+    background-color: @orange;
+    background-repeat: no-repeat;
+    background-position: center 40%;
+    background-size: 35%;
+}
+
+button:hover,
+button:focus {
+    background-color: @yellow;
+}
+
+#logout {
+    border-radius: 20px 0 0 20px;
+    background-image: image(url("icons/logout.png"));
+}
+
+#reboot {
+    border-radius: 0;
+    background-image: image(url("icons/reboot.png"));
+}
+
+#shutdown {
+    border-radius: 0 20px 20px 0;
+    background-image: image(url("icons/shutdown.png"));
+}

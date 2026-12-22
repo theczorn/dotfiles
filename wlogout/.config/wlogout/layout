@@ -1,0 +1,18 @@
+{
+    "label" : "logout",
+    "action" : "hyprshutdown",
+    "text" : "Log out",
+    "keybind" : "l"
+}
+{
+    "label" : "reboot",
+    "action" : "hyprshutdown -p 'systemctl reboot'",
+    "text" : "Reboot",
+    "keybind" : "r"
+}
+{
+    "label" : "shutdown",
+    "action" : "hyprshutdown -p 'systemctl poweroff'",
+    "text" : "Shut down",
+    "keybind" : "s"
+}

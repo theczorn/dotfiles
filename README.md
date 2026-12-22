@@ -85,6 +85,7 @@ The shortcut and the file in this repo are the same file: edit either one.
 | `rofi` | app launcher, window list, clipboard | `~/.config/rofi/` |
 | `swaync` | notifications | `~/.config/swaync/` |
 | `swayosd` | volume bubble | `~/.config/swayosd/` |
+| `wlogout` | power menu (Super+M) | `~/.config/wlogout/` |
 
 
 Other folders (not linked):
@@ -131,14 +132,17 @@ shortcuts are refreshed.
 | Super+Shift+W | next wallpaper |
 | Print / Ctrl+Print / Ctrl+Shift+Print | screenshot: screen / window / drag an area |
 | Super+L | lock the screen |
-| Super+M | log out (asks apps to close properly first) |
+| Super+M | power menu: log out / reboot / shut down (apps get asked to close first) |
 
 Your mouse is set left-handed (buttons swapped).
 Idle: locks after 5 min, screen off at 5½. It never sleeps on its own.
 
-**Top bar clicks**: updates number → install updates; CPU / memory / temperature
-→ KDE System Monitor; Wi-Fi → `nmtui`; Bluetooth → `bluetui`; speaker → volume
-mixer; bell → notification panel (right-click: do not disturb).
+**Top bar**: hover the Arch logo for app launchers, the speaker for a volume
+slider, the bell for the system tray. Clicks: Wi-Fi → System Settings › Wi-Fi &
+Internet; Bluetooth → System Settings › Bluetooth (right-click: on/off, pair,
+send a file); speaker → volume mixer; bell → notification
+panel (right-click: do not disturb). An orange pill shows while Vorta runs a
+backup; click it to open Vorta.
 
 ### Kitty (terminal)
 

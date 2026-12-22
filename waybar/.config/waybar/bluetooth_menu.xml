@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <object class="GtkMenu" id="menu">
+    <child>
+      <object class="GtkMenuItem" id="toggle">
+        <property name="label">Turn Bluetooth on/off</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkSeparatorMenuItem" id="sep"/>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="pair">
+        <property name="label">Pair a new device…</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="sendfile">
+        <property name="label">Send a file…</property>
+      </object>
+    </child>
+  </object>
+</interface>

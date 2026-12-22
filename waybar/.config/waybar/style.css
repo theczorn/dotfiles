@@ -1,9 +1,18 @@
-@import "colors.css"; 
+/* Layout after haikal-hakim/athena (MIT): each module or group is a floating
+   rounded pill on a transparent bar. Colors from colors.css (theme-sync renders it from gruvbox.css). */
+@import "colors.css";
 
 * {
-    font-family: "JetBrainsMono Nerd Font";
-    font-size: 16px;
+    margin: 0;
+    padding: 0;
     min-height: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    /* Propo: each icon is as wide as it draws, so icons center in their pills
+       (the regular Nerd Font draws them 1.5-3.5px right). Text is unchanged. */
+    font-family: "JetBrainsMono Nerd Font Propo";
+    font-size: 16px;
     font-weight: bold;
 }
 
@@ -11,211 +20,288 @@ window#waybar {
     background: transparent;
 }
 
-button {
-    box-shadow: none;
-    border: none;
+tooltip {
+    background: @bghard;
+    border: 1px solid @bg2;
+    border-radius: 12px;
 }
 
-#window {
-    padding: 3px 8px;
+tooltip label {
     color: @fg;
-    text-shadow: 2px 2px 4px @bghard;
+    padding: 4px;
 }
 
-#workspaces button,
+/* ---- pills ---- */
+#apps,
+#custom-vorta,
 #mpris,
-#pulseaudio,
+#workspaces,
+#speaker,
+#mic,
+#connections,
 #clock,
-#battery,
-#cpu,
-#memory,
-#backlight,
-#network,
-#bluetooth,
-#temperature,
-#power-profiles-daemon,
-#custom-updates,
-#custom-weather,
-#idle_inhibitor,
-#custom-notification {
-  padding: 3px 8px;
-  background-color: alpha(@bghard, 0.7);
-  color: @fg;
-}
-
-#full-segments,
-#custom-weather,
-#custom-updates,
-#workspaces button,
-#mpris {
-    margin: 6px 4px 0;
-    border-radius: 999px;
-}
-
-#left-segments,
-#clock,
-#network,
-#cpu,
-#idle_inhibitor {
-    margin: 6px 0 0 4px;
-    border-radius: 999px 0 0 999px;
-}
-
-#center-segments,
-#memory,
-#pulseaudio,
-#bluetooth,
-#power-profiles-daemon {
-    margin: 6px 0 0;
-}
-
-#right-segments,
-#custom-notification,
-#battery,
-#temperature,
-#backlight {
-    margin: 6px 4px 0 0;
-    border-radius: 0 999px 999px 0;
-}
-
-#workspaces button {
-    color: @orange;
-    background-color: alpha(@bg2, 0.5);
-}
-
-#workspaces button:hover {
-    background-color: @orange;
-    color: @bg;
-}
-
-#workspaces button.focused {
-    background-color: @orange;
-    color: @bg;
-}
-
-#workspaces button.active {
-    background-color: @orange;
-    color: @bg;
-    padding-left: 20px;
-    padding-right: 20px;
-}
-
-#workspaces button.urgent {
-    background-color: @red;
-    color: @bg;
-}
-
-#clock {
+#tray-group {
+    /* bar spacing is 0, so these margins alone space the pills (8 + 8) */
+    margin: 4px 8px;
+    background-color: alpha(@bghard, 0.9);
+    border-radius: 20px;
     color: @fg;
 }
 
-#pulseaudio {
-    color: @aqua;
+#custom-vorta,
+#mpris,
+#clock {
+    padding: 6px 16px;
 }
 
-#network {
-    color: @yellow;
+#speaker,
+#mic,
+#connections {
+    padding: 6px;
 }
 
-#cpu {
+/* Speaker and mic are two drawers (waybar won't open a drawer nested in a
+   group), drawn as one pill: square inner corners, no margin between. */
+#speaker {
+    margin-right: 0;
+    border-radius: 20px 0 0 20px;
+}
+
+#mic {
+    margin-left: 0;
+    border-radius: 0 20px 20px 0;
+}
+
+/* Icons one size up from the 16px text (18px, like 18x18 theme icons).
+   Clock, media and Vorta enlarge only their icon, via <span> in the format. */
+#custom-distro,
+#custom-kitty,
+#custom-code,
+#custom-files,
+#custom-firefox,
+#custom-steam,
+#custom-epic,
+#custom-discord,
+#workspaces button label,
+#pulseaudio,
+#network,
+#bluetooth,
+#custom-notification {
+    font-size: 18px;
+}
+
+/* ---- app drawer ---- */
+#custom-distro {
+    color: @orange;
+    padding: 6px 13px;
+}
+
+#custom-kitty,
+#custom-code,
+#custom-files,
+#custom-firefox,
+#custom-steam,
+#custom-epic,
+#custom-discord {
+    padding: 0 10px;
+}
+
+#custom-discord {
+    padding-right: 13px;
+}
+
+#custom-kitty    { color: @green; }
+#custom-code     { color: @blue; }
+#custom-files    { color: @yellow; }
+#custom-firefox  { color: @orange; }
+#custom-steam    { color: @fg2; }
+#custom-epic     { color: @fg4; }
+#custom-discord  { color: @purple; }
+
+#custom-kitty:hover,
+#custom-code:hover,
+#custom-files:hover,
+#custom-firefox:hover,
+#custom-steam:hover,
+#custom-epic:hover,
+#custom-discord:hover {
     color: @fg0;
 }
 
-#memory {
-    color: @darkpurple;
+/* ---- vorta: only shown while borg works ---- */
+#custom-vorta {
+    background-color: @orange;
+    color: @bghard;
 }
 
-#idle_inhibitor {
-    color: @green;
+#mpris {
+    color: @fg2;
 }
 
-#idle_inhibitor.activated {
-    color: @red;
+/* ---- workspaces ---- */
+#workspaces {
+    padding: 6px;
 }
 
-#battery {
-    color: @green;
+#workspaces button {
+    min-width: 32px;
+    padding: 0 4px;
+    margin: 0 2px;
+    background: transparent;
+    border-radius: 16px;
+    color: @fg4;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
-#bluetooth {
-	color: @blue;
+#workspaces button.active {
+    padding: 0 12px;
+    background-color: @orange;
+    color: @bghard;
 }
 
-#backlight {
-	color: @orange;
+#workspaces button.special {
+    color: @purple;
 }
 
-/* If workspaces is the leftmost module, omit left margin */
-.modules-left>widget:first-child>#workspaces {
-    margin-left: 0;
-}
-
-/* If workspaces is the rightmost module, omit right margin */
-.modules-right>widget:last-child>#workspaces {
-    margin-right: 0;
-}
-
-#custom-vpn {
-    color: @blue;
-}
-
-#custom-notification {
-	color: @aqua;
-}
-
-#custom-weather {
-	color: @fg;
-}
-
-#custom-updates {
+#workspaces button:hover {
+    background-color: @bg1;
     color: @orange;
 }
 
-#custom-updates.updated {
-    color: @green;
+#workspaces button.active:hover {
+    background-color: @orange;
+    color: @bghard;
 }
 
-#temperature {
-    color: @darkred;
+#workspaces button.empty {
+    color: @bg3;
 }
 
-#temperature.critical {
+#workspaces button.urgent {
     color: @red;
 }
 
-#power-profiles-daemon {
-    color: @blue;
-}
-#workspaces button,
-#mpris,
-#pulseaudio,
-#clock,
-#battery,
-#cpu,
-#memory,
-#backlight,
-#network,
-#bluetooth,
-#temperature,
-#power-profiles-daemon,
-#custom-updates,
-#custom-weather,
-#custom-notification {
-    transition: background-color 0.2s ease, color 0.2s ease;
+/* ---- audio drawer ---- */
+#pulseaudio {
+    color: @aqua;
+    margin: 0 10px;
 }
 
-#pulseaudio:hover,
-#clock:hover,
-#battery:hover,
-#cpu:hover,
-#memory:hover,
-#backlight:hover,
-#network:hover,
-#bluetooth:hover,
-#temperature:hover,
-#power-profiles-daemon:hover,
-#custom-updates:hover,
-#custom-weather:hover,
-#custom-notification:hover {
-    background-color: alpha(@bg2, 0.8);
+#pulseaudio.muted {
+    color: @gray;
+}
+
+/* The mic module also gets .muted when the speaker is muted: only
+   .source-muted should gray it. */
+#pulseaudio.microphone.muted {
+    color: @aqua;
+}
+
+#pulseaudio.microphone.source-muted {
+    color: @gray;
+}
+
+#pulseaudio-slider {
+    margin: 0 4px;
+    padding: 0 2px;
+}
+
+#pulseaudio-slider trough {
+    min-height: 10px;
+    min-width: 80px;
+    border-radius: 10px;
+    background-color: @bg2;
+}
+
+#pulseaudio-slider highlight {
+    min-height: 10px;
+    border-radius: 10px;
+    background-color: @darkaqua;
+}
+
+#pulseaudio-slider slider {
+    min-height: 12px;
+    min-width: 12px;
+    margin: -2px 0;
+    border-radius: 100%;
+    background-color: @aqua;
+}
+
+/* ---- connections ---- */
+/* Same size as speaker + mic: 16px from each pill end to the icon
+   (6 pill padding + 10). The Wi-Fi glyph is 5px wider than the speaker,
+   so the gap between the icons is 5px smaller (27 instead of 32). */
+#network {
+    color: @yellow;
+    padding: 0 13px 0 10px;
+}
+
+#network.disconnected,
+#network.disabled {
+    color: @red;
+}
+
+#bluetooth {
+    color: @blue;
+    padding: 0 10px 0 14px;
+}
+
+#bluetooth.off,
+#bluetooth.disabled {
+    color: @gray;
+}
+
+/* right-click menus (bluetooth) */
+menu {
+    background: @bghard;
+    border: 1px solid @bg2;
+    border-radius: 12px;
+    padding: 6px;
+}
+
+menuitem {
+    padding: 6px 12px;
+    border-radius: 8px;
+    color: @fg;
+}
+
+menuitem:hover {
+    background: @bg1;
+    color: @orange;
+}
+
+menu separator {
+    min-height: 1px;
+    margin: 4px 6px;
+    background: @bg2;
+}
+
+/* ---- notifications + tray drawer ---- */
+#custom-notification {
+    color: @aqua;
+    padding: 6px 13px;
+}
+
+/* The unread dot glyph has 4px of empty space on its right, which puts the
+   bell + dot 2px left of center: move 2px of padding to the left. */
+#custom-notification.notification,
+#custom-notification.dnd-notification,
+#custom-notification.inhibited-notification,
+#custom-notification.dnd-inhibited-notification {
+    padding: 6px 11px 6px 15px;
+}
+
+#tray {
+    padding: 6px 12px 6px 16px;
+}
+
+#tray > .passive,
+#tray > .active,
+#tray > .needs-attention {
+    -gtk-icon-effect: none;
+}
+
+#tray > .needs-attention {
+    background-color: alpha(@red, 0.3);
+    border-radius: 8px;
 }
