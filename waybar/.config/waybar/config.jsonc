@@ -174,7 +174,8 @@
       ]
     },
     "tooltip-format": "Volume: {volume}%",
-    "on-click": "uwsm app -- pavucontrol"
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "on-click-right": "uwsm app -- pavucontrol -t 3"
   },
   "pulseaudio/slider": {
     "min": 0,
