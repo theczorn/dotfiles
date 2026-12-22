@@ -153,6 +153,7 @@
       "class<.*[Ee]pic.*>": "󰊗",
       "class<.*[Dd]iscord.*>": "󰙯",
       "class<.*[Vv]orta.*>": "󰁯",
+      "class<.*[Mm]usic[Bb]ee.*>": "󰝚",
       "pavucontrol": "󱕂"
     },
     "format-icons": {
