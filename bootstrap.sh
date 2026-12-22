@@ -33,7 +33,7 @@ cd "$REPO_DIR"
 # Stow packages: one folder each in this repo.
 COMMON=(zsh starship atuin bat git lazygit kitty nano claude)
 MACOS_ONLY=()
-LINUX_ONLY=(code pi llama yay hyprland waybar rofi swaync swayosd wlogout)
+LINUX_ONLY=(code pi llama yay hyprland waybar rofi swaync swayosd wlogout wireplumber)
  
 BACKUP_DIR="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
  
