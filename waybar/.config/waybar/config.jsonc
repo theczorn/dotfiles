@@ -94,7 +94,7 @@
     "tooltip-format": "Dolphin"
   },
   "custom/firefox": {
-    "format": "",
+    "format": "󰈹",
     "on-click": "uwsm app -- firefox.desktop",
     "tooltip-format": "Firefox"
   },
@@ -121,8 +121,8 @@
     "on-click": "uwsm app -- com.borgbase.Vorta.desktop"
   },
   "mpris": {
-    "format": "<span size='13.5pt'>{player_icon}</span>   {dynamic}",
-    "format-paused": "<span size='13.5pt'>{status_icon}</span>  {dynamic}",
+    "format": "<span size='16.5pt'>{player_icon}</span>   {dynamic}",
+    "format-paused": "<span size='16.5pt'>{status_icon}</span>  {dynamic}",
     "dynamic-order": [
       "title",
       "artist"
@@ -148,7 +148,7 @@
       "kitty": "󰆍",
       "class<.*code.*>": "󰨞",
       "class<.*dolphin.*>": "",
-      "firefox": "",
+      "firefox": "󰈹",
       "class<.*[Ss]team.*>": "󰓓",
       "class<.*[Ee]pic.*>": "󰊗",
       "class<.*[Dd]iscord.*>": "󰙯",
@@ -233,7 +233,7 @@
     }
   },
   "clock": {
-    "format": "<span size='13.5pt'>  </span>{:%a %d    %I:%M %p}",
+    "format": "<span size='16.5pt'>  </span>{:%a %d    %I:%M %p}",
     "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
   },
   "custom/notification": {

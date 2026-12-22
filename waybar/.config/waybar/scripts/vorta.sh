@@ -16,4 +16,4 @@ case "$op" in
   *) printf '{"text":""}\n'; exit 0 ;;
 esac
 
-printf '{"text":"<span size=\\"13.5pt\\">󰁯</span> %s","tooltip":"Vorta: borg %s running","class":"%s"}\n' "$label" "$op" "$op"
+printf '{"text":"<span size=\\"16.5pt\\">󰁯</span> %s","tooltip":"Vorta: borg %s running","class":"%s"}\n' "$label" "$op" "$op"
