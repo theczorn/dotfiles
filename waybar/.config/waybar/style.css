@@ -182,9 +182,12 @@ tooltip label {
 }
 
 /* ---- audio drawer ---- */
+/* The volume and mic glyphs range from 12 to 17px wide (18px ink for
+   muted): a fixed width stops the pill resizing when the icon changes. */
 #pulseaudio {
     color: @aqua;
     margin: 0 10px;
+    min-width: 18px;
 }
 
 #pulseaudio.muted {
